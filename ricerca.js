@@ -47,38 +47,80 @@
     return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
   };
 
+  /* Parole che non dicono niente su che cosa si sta cercando: se le contassimo,
+     «dolore al ginocchio» varrebbe meno di «ginocchio» da solo. */
+  var VUOTE = {};
+  ("di il lo la i gli le un uno una del dello della dei degli delle da dal dalla in nel nella " +
+   "con per su tra fra a al allo alla ai agli alle e o ma che non mi ho si come quando dopo").split(" ")
+    .forEach(function (w) { VUOTE[w] = 1; });
+
+  /* Togliere la vocale finale fa incontrare singolare e plurale: caduta/cadute,
+     crampo/crampi, mano/mani. Sotto le quattro lettere non si tocca, altrimenti
+     «mal» diventerebbe «m». */
+  function radice(w) { return w.length >= 4 ? w.replace(/[aeiou]$/, "") : w; }
+
+  function spezza(s) {
+    var p = s ? s.split(" ") : [], r = [];
+    for (var i = 0; i < p.length; i++) r.push(radice(p[i]));
+    return { p: p, r: r };
+  }
+
   function carica() {
     if (dati) return Promise.resolve(dati);
     return fetch(base + "ricerca-indice.json").then(function (r) { return r.json(); }).then(function (j) {
-      dati = j.map(function (v) { v._t = pulisci(v.t); v._k = pulisci(v.k); v._d = pulisci(v.d); return v; });
+      dati = j.map(function (v) {
+        v._t = pulisci(v.t); v._k = pulisci(v.k); v._d = pulisci(v.d);
+        v._T = spezza(v._t); v._K = spezza(v._k); v._D = spezza(v._d);
+        return v;
+      });
       return dati;
     }).catch(function () { dati = []; return dati; });
   }
 
-  function punteggio(v, p) {
-    var t = v._t, k = v._k, d = v._d;
-    if (t.indexOf(p) === 0) return 100;
-    if ((" " + t).indexOf(" " + p) >= 0) return 80;
-    if (t.indexOf(p) >= 0) return 60;
-    if ((" " + k).indexOf(" " + p) >= 0) return 50;
-    if (k.indexOf(p) >= 0) return 38;
-    if (d.indexOf(p) >= 0) return 20;
-    return 0;
+  /* Il confronto è parola per parola, non per sottostringa: così «mal» non
+     pesca più dentro «Malattia». */
+  function inCampo(c, p, r, esatto, stessaRadice, inizia, out) {
+    var best = 0;
+    for (var i = 0; i < c.p.length; i++) {
+      var w = c.p[i];
+      if (w === p) { best = Math.max(best, esatto + (i === 0 ? 8 : 0)); out.pieno = true; continue; }
+      if (r.length >= 3 && c.r[i] === r) { best = Math.max(best, stessaRadice); out.pieno = true; continue; }
+      if (p.length >= 3 && w.indexOf(p) === 0) best = Math.max(best, inizia);
+    }
+    return best;
   }
 
+  /* `pieno` distingue la parola trovata per intero da quella trovata solo come
+     inizio: senza, «mal di testa» finiva su «Malattia di Freiberg», perché
+     «mal» è l'inizio di «malattia». */
+  function punteggio(v, p, out) {
+    var r = radice(p);
+    return Math.max(inCampo(v._T, p, r, 100, 88, 74, out),
+                    inCampo(v._K, p, r, 62, 56, 48, out),
+                    inCampo(v._D, p, r, 26, 22, 16, out));
+  }
+
+  /* Non più tutto o niente: chi risponde a una parola sola compare lo stesso,
+     dopo chi le soddisfa tutte. Prima «ginocchio gonfio» non dava nulla. */
   function cerca(testo) {
-    var p = pulisci(testo);
-    if (p.length < 2) return [];
-    var parole = p.split(" ");
-    return dati.map(function (v) {
-      var tot = 0;
-      for (var i = 0; i < parole.length; i++) {
-        var s = punteggio(v, parole[i]);
-        if (!s) return null;
-        tot += s;
+    var pz = pulisci(testo);
+    if (pz.length < 2) return { ris: [], parziale: false };
+    var grezze = pz.split(" "), parole = [];
+    for (var i = 0; i < grezze.length; i++) if (grezze[i].length > 1 && !VUOTE[grezze[i]]) parole.push(grezze[i]);
+    if (!parole.length) parole = grezze;
+    var piene = 0;
+    var ris = dati.map(function (v) {
+      var tot = 0, presi = 0, interi = 0;
+      for (var j = 0; j < parole.length; j++) {
+        var out = { pieno: false }, s = punteggio(v, parole[j], out);
+        if (s) { tot += s; presi++; if (out.pieno) interi++; }
       }
-      return { v: v, s: tot + (v.w || 0) };
+      if (!presi) return null;
+      var cop = presi / parole.length;
+      if (cop === 1) piene++;
+      return { v: v, s: Math.round(tot * (0.35 + 0.65 * cop)) + (cop === 1 ? 70 : 0) + interi * 20 + (v.c === "patologia" ? 12 : 0) + (v.w || 0), cop: cop };
     }).filter(Boolean).sort(function (a, b) { return b.s - a.s || a.v.t.localeCompare(b.v.t); }).slice(0, 8);
+    return { ris: ris, parziale: parole.length > 1 && piene === 0 && ris.length > 0, prima: parole[0] };
   }
 
   function evidenzia(testo, p) {
@@ -87,12 +129,14 @@
     return testo.slice(0, i) + "<mark>" + testo.slice(i, i + p.length) + "</mark>" + testo.slice(i + p.length);
   }
 
-  function mostra(ris, p) {
+  function mostra(esito, p) {
+    var ris = esito.ris;
     att = -1;
     if (!ris.length) {
       box.innerHTML = '<li class="rc-nulla">Nessun risultato. Prova con una parola diversa, per esempio «spalla», «formicolio» o «infiltrazione».</li>';
     } else {
-      box.innerHTML = ris.map(function (r, i) {
+      box.innerHTML = (esito.parziale ? '<li class="rc-nulla">Nessuna scheda contiene tutte le parole. Le più vicine:</li>' : "") +
+        ris.map(function (r, i) {
         var v = r.v;
         var eti = v.c === "procedura" ? "Procedura" : (v.r || "Patologia");
         return '<li role="presentation"><a role="option" id="rc-o' + i + '" aria-selected="false" href="' + base + v.s + '.html">' +
@@ -124,7 +168,7 @@
   q.addEventListener("input", function () {
     var testo = q.value;
     if (pulisci(testo).length < 2) { chiudi(); return; }
-    carica().then(function () { mostra(cerca(testo), pulisci(testo).split(" ")[0]); });
+    carica().then(function () { var e = cerca(testo); mostra(e, e.prima || pulisci(testo).split(" ")[0]); });
   });
   q.addEventListener("focus", carica);
   q.addEventListener("keydown", function (e) {

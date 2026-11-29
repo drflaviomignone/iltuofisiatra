@@ -65,102 +65,155 @@
 </script>
 
 <style>
+  /* --- colori del sito. In luce valgono quelli di sempre; al buio la
+         variante scura. Chi cambia un colore lo cambia qui. --- */
+  :root{
+    color-scheme:light dark;
+    --bianco-t:#fff;--blu-bd:#0f3d5e;--blu-sf:#0f3d5e;--blu-sf2:#15537f;
+    --blu-t:#0f3d5e;--blu-t2:#31506b;--blu-t3:#cfe6f5;--bordo:#dbe3e9;
+    --bordo-2:#e4eaee;--bordo-3:#eef2f5;--bordo-4:#c9d6de;--bordo-5:#b9c6d0;
+    --bordo-6:#e4ebf0;--bordo-7:#9cc0d8;--caldo-bd:#d8c3c3;--caldo-sf:#f6f1f1;
+    --caldo-t:#8a4b45;--caldo-t-2:#6d453f;--carta:#fff;--giallo-bd:#f0d58c;
+    --giallo-sf:#fff8e6;--giallo-sf-2:#fdf6e3;--giallo-t:#5a4a12;--giallo-t-2:#7a5c12;
+    --menta:#7fe0bf;--menta-sf:#7fe0bf;--pagina:#f4f7f9;--rosso-acc:#c0392b;
+    --rosso-bd:#e9a8a8;--rosso-bd-2:#f4cdc6;--rosso-sf:#fdecec;--rosso-sf-2:#fdeeec;
+    --rosso-t:#9b2c20;--rosso-t-2:#5c2b25;--rosso-t-3:#8e2f22;--rosso-t-4:#b3261e;
+    --tenue:#f7fafc;--tenue-2:#eceff2;--tenue-3:#eef3f6;--tenue-4:#f9fbfc;
+    --tenue-5:#eef4f9;--testo:#14212b;--testo-2:#44555f;--testo-3:#5b6b78;
+    --testo-4:#8896a2;--tratto:#9db4c4;--verde-bd-1:#9fd9c3;--verde-bd-2:#a9dcc6;
+    --verde-bd-3:#bfe6d6;--verde-bd-4:#cde8dd;--verde-sf:#1b8a6b;--verde-sf-1:#e3f5ee;
+    --verde-sf-2:#f2fbf7;--verde-sf-3:#eef8f3;--verde-sf-4:#f2f8f6;--verde-sf-5:#146b54;
+    --verde-t:#1b8a6b;--verde-t2:#146b54;--verde-t3:#124b3b;--verde-t4:#14694f;
+    --verde-t5:#1f5b48;--verde-t6:#3d6b5c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bianco-t:#f3f7fa;--blu-bd:#2b4a61;--blu-sf:#123b57;--blu-sf2:#17496d;
+      --blu-t:#8cc6ea;--blu-t2:#9ab8cf;--blu-t3:#cfe6f5;--bordo:#27333d;
+      --bordo-2:#232e37;--bordo-3:#212b34;--bordo-4:#2e3b45;--bordo-5:#35434e;
+      --bordo-6:#232e37;--bordo-7:#2f4a5e;--caldo-bd:#4a3c3c;--caldo-sf:#231e1e;
+      --caldo-t:#e0a79f;--caldo-t-2:#d9a79f;--carta:#141c24;--giallo-bd:#6d5c29;
+      --giallo-sf:#2a2415;--giallo-sf-2:#282214;--giallo-t:#ebd392;--giallo-t-2:#e3c87e;
+      --menta:#7fe0bf;--menta-sf:#2a6b58;--pagina:#0c1116;--rosso-acc:#e2705f;
+      --rosso-bd:#6b3a3a;--rosso-bd-2:#70403a;--rosso-sf:#2b1a1a;--rosso-sf-2:#2b1b19;
+      --rosso-t:#f0a094;--rosso-t-2:#e3b4ac;--rosso-t-3:#eda294;--rosso-t-4:#f49c90;
+      --tenue:#19232c;--tenue-2:#1b242c;--tenue-3:#1b242c;--tenue-4:#18212a;
+      --tenue-5:#1a242e;--testo:#e6edf3;--testo-2:#b9c6d0;--testo-3:#9eb0bd;
+      --testo-4:#8e9eab;--tratto:#7f93a2;--verde-bd-1:#2b5a4a;--verde-bd-2:#2b5a4a;
+      --verde-bd-3:#2f6151;--verde-bd-4:#2f6151;--verde-sf:#17493a;--verde-sf-1:#132a23;
+      --verde-sf-2:#101f1b;--verde-sf-3:#122520;--verde-sf-4:#111f1c;--verde-sf-5:#133f33;
+      --verde-t:#5ccba3;--verde-t2:#58c69f;--verde-t3:#7fd6b5;--verde-t4:#58c69f;
+      --verde-t5:#6ecfa9;--verde-t6:#8ccbb6;
+    }
+  }
+
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f9;color:#14212b;line-height:1.5}
-header{background:#0f3d5e;color:#fff;padding:36px 20px 40px;text-align:center}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--pagina);color:var(--testo);line-height:1.5}
+header{background:var(--blu-sf);color:var(--bianco-t);padding:36px 20px 40px;text-align:center}
 header h1{margin:0 0 8px;font-size:1.9rem;letter-spacing:-.5px}
-header h1 span{color:#7fe0bf}
+header h1 span{color:var(--menta)}
 header p{margin:0 auto;max-width:560px;opacity:.9}
-header a.back{display:inline-block;margin-bottom:14px;color:#cfe6f5;font-size:.88rem;text-decoration:none}
+header a.back{display:inline-block;margin-bottom:14px;color:var(--blu-t3);font-size:.88rem;text-decoration:none}
 main{max-width:1180px;margin:10px auto 40px;padding:0 16px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:#fff;border:1px solid #dbe3e9;border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(15,61,94,.06)}
+.card{background:var(--carta);border:1px solid var(--bordo);border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(15,61,94,.06)}
 .card h2{margin:6px 0 6px;font-size:1.15rem}
-.card p{margin:0 0 14px;color:#5b6b78;font-size:.92rem;flex:1}
-.tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#1b8a6b;background:#e3f5ee;padding:3px 8px;border-radius:10px}
+.card p{margin:0 0 14px;color:var(--testo-3);font-size:.92rem;flex:1}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--verde-t);background:var(--verde-sf-1);padding:3px 8px;border-radius:10px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-block;padding:9px 14px;border-radius:9px;background:#0f3d5e;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}
-.btn.sec{background:#fff;color:#0f3d5e;border:1px solid #0f3d5e}
+.btn{display:inline-block;padding:9px 14px;border-radius:9px;background:var(--blu-sf);color:var(--bianco-t);text-decoration:none;font-weight:600;font-size:.9rem}
+.btn.sec{background:var(--carta);color:var(--blu-t);border:1px solid var(--blu-bd)}
 .soon{opacity:.6;border-style:dashed}
-.soon .tag{color:#5b6b78;background:#eceff2}
-h3{margin:34px 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.6px;color:#5b6b78}
-.disc{background:#fff8e6;border:1px solid #f0d58c;border-radius:12px;padding:14px 16px;font-size:.88rem;color:#5a4a12;margin-top:28px}
-footer{text-align:center;color:#5b6b78;font-size:.82rem;padding:0 16px 32px}
+.soon .tag{color:var(--testo-3);background:var(--tenue-2)}
+h3{margin:34px 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.6px;color:var(--testo-3)}
+.disc{background:var(--giallo-sf);border:1px solid var(--giallo-bd);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--giallo-t);margin-top:28px}
+footer{text-align:center;color:var(--testo-3);font-size:.82rem;padding:0 16px 32px}
 
-nav.sub{background:#fff;border-bottom:1px solid #dbe3e9;position:sticky;top:0;z-index:5;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
-nav.sub a{padding:7px 14px;border-radius:18px;text-decoration:none;color:#0f3d5e;font-weight:600;font-size:.9rem}
-nav.sub a.on{background:#0f3d5e;color:#fff}
-.dist{margin:0;background:#fff;border:1px solid #dbe3e9;border-radius:12px}
-.dist summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:13px 16px;font-weight:600;color:#0f3d5e;list-style:none;border-radius:12px}
+nav.sub{background:var(--carta);border-bottom:1px solid var(--bordo);position:sticky;top:0;z-index:5;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+nav.sub a{padding:7px 14px;border-radius:18px;text-decoration:none;color:var(--blu-t);font-weight:600;font-size:.9rem}
+nav.sub a.on{background:var(--blu-sf);color:var(--bianco-t)}
+.dist{margin:0;background:var(--carta);border:1px solid var(--bordo);border-radius:12px}
+.dist summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:13px 16px;font-weight:600;color:var(--blu-t);list-style:none;border-radius:12px}
 .dist summary::-webkit-details-marker{display:none}
-.dist summary::before{content:"";width:7px;height:7px;border-right:2px solid #1b8a6b;border-bottom:2px solid #1b8a6b;transform:rotate(-45deg);transition:transform .18s;flex:none;align-self:center}
+.dist summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--verde-t);border-bottom:2px solid var(--verde-t);transform:rotate(-45deg);transition:transform .18s;flex:none;align-self:center}
 .dist[open] summary::before{transform:rotate(45deg)}
-.dist summary:hover{background:#f2f8f6}
-.dist summary small{font-weight:400;color:#5b6b78;margin-left:auto;font-size:.85rem}
+.dist summary:hover{background:var(--verde-sf-4)}
+.dist summary small{font-weight:400;color:var(--testo-3);margin-left:auto;font-size:.85rem}
 .dist .list{padding:0 16px 16px}
 .list{display:flex;flex-wrap:wrap;gap:8px}
-.apri-tutto{background:none;border:0;padding:0;color:#1b8a6b;font:600 .85rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
+.apri-tutto{background:none;border:0;padding:0;color:var(--verde-t);font:600 .85rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
 .testa-elenco{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.item{background:#fff;border:1px dashed #b9c6d0;border-radius:10px;padding:8px 12px;font-size:.9rem;color:#5b6b78}
-a.item{border:1px solid #0f3d5e;color:#0f3d5e;text-decoration:none;font-weight:600}
-.item small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;color:#8896a2}
-.sec{background:#fff;border:1px solid #dbe3e9;border-radius:14px;padding:18px 20px;margin-bottom:14px}
-.sec h2{margin:0 0 6px;font-size:1.05rem;color:#0f3d5e}
-.sec p{margin:0;color:#5b6b78;font-size:.93rem}
+.item{background:var(--carta);border:1px dashed var(--bordo-5);border-radius:10px;padding:8px 12px;font-size:.9rem;color:var(--testo-3)}
+a.item{border:1px solid var(--blu-bd);color:var(--blu-t);text-decoration:none;font-weight:600}
+.item small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;color:var(--testo-4)}
+.sec{background:var(--carta);border:1px solid var(--bordo);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.sec h2{margin:0 0 6px;font-size:1.05rem;color:var(--blu-t)}
+.sec p{margin:0;color:var(--testo-3);font-size:.93rem}
 main{margin-top:0;padding-top:28px}
 
 /* Mappa 3D: stessa palette del sito (blu #0f3d5e, verde #1b8a6b / #7fe0bf), corpo come nell'Atlante della spasticità */
 .mappa{max-width:1180px;margin:0 auto;padding:28px 16px 6px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
-.visore{position:sticky;top:62px;height:min(84vh,860px);min-height:500px;background:linear-gradient(180deg,#fff,#eef3f6);border:1px solid #dbe3e9;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(15,61,94,.06)}
+.visore{position:sticky;top:62px;height:min(84vh,860px);min-height:500px;background:linear-gradient(180deg,var(--carta),var(--tenue-3));border:1px solid var(--bordo);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(15,61,94,.06)}
 #v3d{position:absolute;inset:0}
 #v3d canvas{display:block;touch-action:none}
-.v3d-tip{position:absolute;pointer-events:none;background:#0f3d5e;color:#fff;font-size:.82rem;font-weight:600;padding:4px 9px;border-radius:7px;white-space:nowrap;z-index:3}
-.attesa{position:absolute;inset:0;display:grid;place-items:center;color:#5b6b78;font-size:.92rem;text-align:center;padding:20px}
+.v3d-tip{position:absolute;pointer-events:none;background:var(--blu-sf);color:var(--bianco-t);font-size:.82rem;font-weight:600;padding:4px 9px;border-radius:7px;white-space:nowrap;z-index:3}
+.attesa{position:absolute;inset:0;display:grid;place-items:center;color:var(--testo-3);font-size:.92rem;text-align:center;padding:20px}
 .avvio{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center}
-.avvio svg{width:54px;height:54px;stroke:#9db4c4;fill:none;stroke-width:1.6}
-.avvio b{font-size:1rem;color:#14212b;font-weight:600}
-.avvio small{display:block;max-width:300px;color:#5b6b78;font-size:.84rem;line-height:1.45}
-.avvio button{font:inherit;cursor:pointer;border:none;border-radius:10px;background:#0f3d5e;color:#fff;font-weight:600;font-size:.94rem;padding:11px 18px}
-.avvio button:hover{background:#15537f}
+.avvio svg{width:54px;height:54px;stroke:var(--tratto);fill:none;stroke-width:1.6}
+.avvio b{font-size:1rem;color:var(--testo);font-weight:600}
+.avvio small{display:block;max-width:300px;color:var(--testo-3);font-size:.84rem;line-height:1.45}
+.avvio button{font:inherit;cursor:pointer;border:none;border-radius:10px;background:var(--blu-sf);color:var(--bianco-t);font-weight:600;font-size:.94rem;padding:11px 18px}
+.avvio button:hover{background:var(--blu-sf2)}
 .comandi button[disabled]{opacity:.45;cursor:default}
 .etich{position:absolute;top:12px;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
-.etich span{display:inline-block;background:#0f3d5e;color:#fff;border-radius:18px;padding:5px 14px;font-weight:600;font-size:.9rem}
+.etich span{display:inline-block;background:var(--blu-sf);color:var(--bianco-t);border-radius:18px;padding:5px 14px;font-weight:600;font-size:.9rem}
 .etich span:empty{display:none}
 .comandi{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:2}
-.gruppo{display:flex;gap:2px;background:#fff;border:1px solid #dbe3e9;border-radius:18px;padding:3px}
-.gruppo button{font:600 .84rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f3d5e;background:none;border:0;border-radius:15px;padding:7px 11px;cursor:pointer}
-.gruppo button:hover{background:#e3f5ee}
-.gruppo button[aria-pressed="true"]{background:#0f3d5e;color:#fff}
+.gruppo{display:flex;gap:2px;background:var(--carta);border:1px solid var(--bordo);border-radius:18px;padding:3px}
+.gruppo button{font:600 .84rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--blu-t);background:none;border:0;border-radius:15px;padding:7px 11px;cursor:pointer}
+.gruppo button:hover{background:var(--verde-sf-1)}
+.gruppo button[aria-pressed="true"]{background:var(--blu-sf);color:var(--bianco-t)}
 .pannello{display:grid;gap:8px;align-content:start}
 .pannello .testa-elenco{margin:0 0 4px}
 .pannello h3{margin:0}
-.dist .sotto{margin:0 16px 10px;color:#5b6b78;font-size:.86rem}
+.dist .sotto{margin:0 16px 10px;color:var(--testo-3);font-size:.86rem}
 .dist .list{display:grid;gap:7px}
-.voce{display:block;border:1px solid #dbe3e9;border-left:4px solid #1b8a6b;border-radius:10px;padding:9px 11px;text-decoration:none;color:#14212b;background:#f9fbfc}
-.voce:hover{border-color:#0f3d5e;border-left-color:#0f3d5e}
-.voce b{display:block;color:#0f3d5e;font-size:.95rem}
-.voce em{font-style:normal;color:#5b6b78;font-size:.85rem}
-.voce.vuota{border-style:dashed;border-left-style:solid;border-left-color:#b9c6d0;color:#5b6b78}
+.voce{display:block;border:1px solid var(--bordo);border-left:4px solid var(--verde-t);border-radius:10px;padding:9px 11px;text-decoration:none;color:var(--testo);background:var(--tenue-4)}
+.voce:hover{border-color:var(--blu-bd);border-left-color:var(--blu-bd)}
+.voce b{display:block;color:var(--blu-t);font-size:.95rem}
+.voce em{font-style:normal;color:var(--testo-3);font-size:.85rem}
+.voce.vuota{border-style:dashed;border-left-style:solid;border-left-color:var(--bordo-5);color:var(--testo-3)}
 .voce .tag{margin-left:6px;vertical-align:1px}
-.sel-dist{background:#fff;border:1px solid #dbe3e9;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(15,61,94,.06)}
-.sel-dist h2{margin:0;font-size:1.25rem;color:#0f3d5e}
-.sel-dist .sotto{margin:2px 0 14px;color:#5b6b78;font-size:.9rem}
+.sel-dist{background:var(--carta);border:1px solid var(--bordo);border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(15,61,94,.06)}
+.sel-dist h2{margin:0;font-size:1.25rem;color:var(--blu-t)}
+.sel-dist .sotto{margin:2px 0 14px;color:var(--testo-3);font-size:.9rem}
 .schede{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.schede a,.schede span.vuota{display:block;border:1px solid #dbe3e9;border-left:4px solid #1b8a6b;border-radius:10px;padding:10px 12px;text-decoration:none;color:#14212b;background:#f9fbfc}
-.schede a:hover{border-color:#0f3d5e;border-left-color:#0f3d5e}
-.schede b{display:block;color:#0f3d5e;font-size:.97rem}
-.schede em{font-style:normal;color:#5b6b78;font-size:.87rem}
+.schede a,.schede span.vuota{display:block;border:1px solid var(--bordo);border-left:4px solid var(--verde-t);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--testo);background:var(--tenue-4)}
+.schede a:hover{border-color:var(--blu-bd);border-left-color:var(--blu-bd)}
+.schede b{display:block;color:var(--blu-t);font-size:.97rem}
+.schede em{font-style:normal;color:var(--testo-3);font-size:.87rem}
 .schede .tag{margin-left:6px;vertical-align:1px}
-.schede span.vuota{border-style:dashed;border-left-style:solid;border-left-color:#b9c6d0;color:#5b6b78}
-.indietro{background:none;border:0;padding:0;margin:0 0 8px;color:#1b8a6b;font:600 .88rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
-.aiuto{color:#5b6b78;font-size:.9rem;margin:0}
+.schede span.vuota{border-style:dashed;border-left-style:solid;border-left-color:var(--bordo-5);color:var(--testo-3)}
+.indietro{background:none;border:0;padding:0;margin:0 0 8px;color:var(--verde-t);font:600 .88rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
+.aiuto{color:var(--testo-3);font-size:.9rem;margin:0}
 h3.elenco{max-width:860px}
 @media (max-width:980px){.mappa{grid-template-columns:1fr;gap:16px}.visore{position:relative;top:0;height:68vh;min-height:420px}}
-:focus-visible{outline:3px solid #1b8a6b;outline-offset:2px}
+:focus-visible{outline:3px solid var(--verde-t);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* --- accessibilita --- */
+  .salta{position:absolute;left:-9999px;top:0;z-index:200;background:var(--blu-sf);color:var(--bianco-t);
+   padding:13px 20px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
+  .salta:focus{left:0}
+  :focus-visible{outline:3px solid var(--verde-t);outline-offset:2px;border-radius:4px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+     transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
 </style>
 </head>
 <body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 <nav class="sub"><a href="index.html">← iltuofisiatra.it</a><a href="pazienti.html">Area pazienti</a><a href="patologie.html" class=on>Patologie</a><a href="procedure.html">Procedure</a><a href="esercizi.html">Esercizi</a></nav>
 <header>
   <h1><span>Patologie</span></h1>
@@ -188,7 +241,7 @@ h3.elenco{max-width:860px}
 <div class="testa-elenco"><h3>Scegli il distretto</h3><button type="button" class="apri-tutto" id="apri-tutto" aria-expanded="false">Apri tutto</button></div><details class="dist" id="elenco-collo"><summary><span>Collo</span><small>6 schede</small></summary><p class="sotto">Colonna cervicale</p><div class="list"><a class="voce" href="cervicalgia.html"><b>Dolore al collo (cervicalgia)</b><em>Il disturbo più comune della colonna vertebrale: che cosa aspettarsi, e da dove cominciare.</em></a><a class="voce" href="radicolopatia-cervicale.html"><b>Cervicobrachialgia</b><em>Il dolore che dal collo scende lungo il braccio.</em></a><a class="voce" href="colpo-di-frusta.html"><b>Colpo di frusta</b><em>Dopo un tamponamento: quanto dura e cosa aiuta.</em></a><a class="voce" href="cefalea-cervicogenica.html"><b>Cefalea cervicogenica</b><em>Il mal di testa che parte dal collo.</em></a><a class="voce" href="spondilosi.html"><b>Spondilosi e artrosi della colonna</b><em>Che cosa vuol dire davvero quel referto.</em></a><a class="voce" href="mielopatia-cervicale.html"><b>Mielopatia cervicale degenerativa</b><em>Quando il problema non è il dolore, ma le mani maldestre.</em></a></div></details><details class="dist" id="elenco-spalla"><summary><span>Spalla</span><small>8 schede</small></summary><p class="sotto">Spalla e braccio</p><div class="list"><a class="voce" href="conflitto-subacromiale.html"><b>Conflitto subacromiale</b><em>Il dolore che compare alzando il braccio.</em></a><a class="voce" href="tendinopatia-cuffia.html"><b>Tendinopatia della cuffia dei rotatori</b><em>La causa più comune di dolore alla spalla.</em></a><a class="voce" href="tendinopatia-calcifica.html"><b>Tendinopatia calcifica della spalla</b><em>Depositi di calcio nei tendini della cuffia.</em></a><a class="voce" href="tendinopatia-bicipite.html"><b>Tendinopatia del capo lungo del bicipite</b><em>Il dolore sulla parte anteriore della spalla.</em></a><a class="voce" href="lesione-labbro-glenoideo.html"><b>Lesione del labbro glenoideo (SLAP)</b><em>Quando si lesiona l&#x27;anello di fibrocartilagine della spalla.</em></a><a class="voce" href="artrosi-gleno-omerale.html"><b>Artrosi della spalla</b><em>Usura dell&#x27;articolazione principale della spalla.</em></a><a class="voce" href="instabilita-spalla.html"><b>Instabilità di spalla</b><em>Quando la spalla esce dalla sua sede.</em></a><a class="voce" href="capsulite-adesiva.html"><b>Spalla congelata (capsulite adesiva)</b><em>Quando la spalla si muove sempre meno.</em></a></div></details><details class="dist" id="elenco-gomito"><summary><span>Gomito</span><small>6 schede</small></summary><p class="sotto">Gomito e avambraccio</p><div class="list"><a class="voce" href="epicondilite.html"><b>Epicondilite laterale (gomito del tennista)</b><em>Il dolore sulla sporgenza esterna del gomito.</em></a><a class="voce" href="epitrocleite.html"><b>Epitrocleite (gomito del golfista)</b><em>Il corrispondente interno dell'epicondilite.</em></a><a class="voce" href="tunnel-cubitale.html"><b>Sindrome del tunnel cubitale</b><em>Il nervo ulnare che soffre dietro al gomito.</em></a><a class="voce" href="pronatore-rotondo.html"><b>Sindrome del pronatore rotondo</b><em>Il nervo mediano all'avambraccio: raro e difficile da riconoscere.</em></a><a class="voce" href="interosseo-anteriore.html"><b>Sindrome del nervo interosseo anteriore</b><em>Quando pollice e indice non si chiudono più a cerchio.</em></a><a class="voce" href="interosseo-posteriore.html"><b>Nervo interosseo posteriore e tunnel radiale</b><em>Due quadri dello stesso nervo: uno dà debolezza, l'altro solo dolore.</em></a></div></details><details class="dist" id="elenco-mano"><summary><span>Polso e mano</span><small>11 schede</small></summary><p class="sotto">Polso, mano e dita</p><div class="list"><a class="voce" href="tunnel-carpale.html"><b>Sindrome del tunnel carpale</b><em>Formicolio notturno alle prime tre dita: la compressione nervosa più comune.</em></a><a class="voce" href="rizoartrosi.html"><b>Rizoartrosi (artrosi della base del pollice)</b><em>Dolore alla base del pollice girando una chiave o aprendo un barattolo.</em></a><a class="voce" href="dito-a-scatto.html"><b>Dito a scatto</b><em>Il dito che resta piegato e poi scatta.</em></a><a class="voce" href="de-quervain.html"><b>Sindrome di De Quervain</b><em>Dolore al polso dal lato del pollice.</em></a><a class="voce" href="artrosi-mano.html"><b>Artrosi della mano</b><em>Noduli, rigidità e dolore alle dita.</em></a><a class="voce" href="cisti-gangliare.html"><b>Cisti gangliare</b><em>La tumefazione molle sul dorso del polso: va tolta?</em></a><a class="voce" href="pollice-guardiacaccia.html"><b>Pollice del guardiacaccia e pollice dello sciatore</b><em>La lesione del legamento che tiene stabile il pollice nella pinza.</em></a><a class="voce" href="canale-guyon.html"><b>Sindrome del canale di Guyon</b><em>Il nervo ulnare compresso al polso.</em></a><a class="voce" href="wartenberg.html"><b>Sindrome di Wartenberg (compressione del nervo radiale superficiale)</b><em>Formicolio sul dorso del pollice, senza perdita di forza.</em></a><a class="voce" href="deformita-dita.html"><b>Dita a bottoniera e a collo di cigno</b><em>Due deformità opposte dell'apparato estensore delle dita.</em></a><a class="voce" href="kienbock.html"><b>Malattia di Kienböck</b><em>Quando un ossicino del polso perde la sua vascolarizzazione.</em></a></div></details><details class="dist" id="elenco-dorsale"><summary><span>Schiena alta</span><small>2 schede</small></summary><p class="sotto">Colonna dorsale</p><div class="list"><a class="voce" href="dorsalgia-acuta.html"><b>Dorsalgia (dolore dorsale)</b><em>Il dolore alla schiena tra le scapole e le ultime coste.</em></a><a class="voce" href="spondilosi.html"><b>Spondilosi e artrosi della colonna</b><em>Che cosa vuol dire davvero quel referto.</em></a></div></details><details class="dist" id="elenco-lombare"><summary><span>Schiena bassa</span><small>7 schede</small></summary><p class="sotto">Colonna lombare e sacro</p><div class="list"><a class="voce" href="ernia-discale.html"><b>Ernia del disco lombare</b><em>Si riassorbe da sola nella maggior parte dei casi.</em></a><a class="voce" href="lombalgia.html"><b>Mal di schiena (lombalgia)</b><em>Cosa fare nei primi giorni, quanto dura, quando serve il medico.</em></a><a class="voce" href="radicolopatia.html"><b>Sciatica</b><em>Il dolore che dalla schiena scende lungo la gamba.</em></a><a class="voce" href="faccette-vertebrali.html"><b>Dolore dalle faccette vertebrali</b><em>Il dolore delle piccole articolazioni posteriori della colonna.</em></a><a class="voce" href="stenosi-lombare.html"><b>Stenosi del canale lombare</b><em>Quando camminare diventa faticoso e fermarsi dà sollievo.</em></a><a class="voce" href="spondilosi.html"><b>Spondilosi e artrosi della colonna</b><em>Che cosa vuol dire davvero quel referto.</em></a><a class="voce" href="maigne.html"><b>Sindrome della giunzione dorso-lombare (Maigne)</b><em>Il dolore si sente in basso, ma nasce diversi livelli più in alto.</em></a></div></details><details class="dist" id="elenco-anca"><summary><span>Anca e coscia</span><small>4 schede</small></summary><p class="sotto">Anca, bacino e coscia</p><div class="list"><a class="voce" href="artrosi-anca.html"><b>Artrosi dell'anca (coxartrosi)</b><em>Il dolore all'inguine che compare camminando.</em></a><a class="voce" href="dolore-trocanterico.html"><b>Sindrome del dolore trocanterico (tendinite del gluteo medio)</b><em>Dolore sul lato dell'anca, peggio sdraiati su quel fianco.</em></a><a class="voce" href="impingement-femoro-acetabolare.html"><b>Impingement femoro-acetabolare</b><em>Dolore all'inguine nel giovane adulto.</em></a><a class="voce" href="piriforme.html"><b>Sindrome del piriforme</b><em>Dolore alla natica simile alla sciatica, ma che non viene dalla schiena.</em></a></div></details><details class="dist" id="elenco-ginocchio"><summary><span>Ginocchio</span><small>6 schede</small></summary><p class="sotto">Ginocchio</p><div class="list"><a class="voce" href="gonartrosi.html"><b>Gonartrosi (artrosi del ginocchio)</b><em>L'artrosi più comune, e quella su cui esistono più prove.</em></a><a class="voce" href="condromalacia-rotulea.html"><b>Condromalacia rotulea e sindrome femoro-rotulea</b><em>Il dolore davanti al ginocchio, salendo le scale o da seduti.</em></a><a class="voce" href="tendinite-rotulea.html"><b>Tendinite rotulea (ginocchio del saltatore)</b><em>Il dolore sotto la rotula negli sport con i salti.</em></a><a class="voce" href="bandelletta-ileotibiale.html"><b>Sindrome della bandelletta ileotibiale</b><em>Dolore sul lato esterno del ginocchio, tipico di chi corre.</em></a><a class="voce" href="zampa-oca.html"><b>Borsite della zampa d'oca</b><em>Dolore sul lato interno del ginocchio, appena sotto l'articolazione.</em></a><a class="voce" href="tilt-rotuleo.html"><b>Tilt rotuleo (sindrome da compressione laterale della rotula)</b><em>Che cosa significa davvero quella parola nel referto.</em></a></div></details><details class="dist" id="elenco-gamba"><summary><span>Gamba</span><small>2 schede</small></summary><p class="sotto">Gamba e polpaccio</p><div class="list"><a class="voce" href="dolore-tibiale.html"><b>Dolore tibiale da sforzo (sindrome delle logge)</b><em>Il dolore lungo la tibia che compare correndo.</em></a><a class="voce" href="tennis-leg.html"><b>Tennis leg (stiramento del gemello)</b><em>La sensazione di una sassata dietro la gamba, durante uno scatto.</em></a></div></details><details class="dist" id="elenco-piede"><summary><span>Caviglia e piede</span><small>14 schede</small></summary><p class="sotto">Caviglia e piede</p><div class="list"><a class="voce" href="distorsione-caviglia.html"><b>Distorsione di caviglia</b><em>Dopo una storta: cosa fare e cosa evita le ricadute.</em></a><a class="voce" href="tendine-achille.html"><b>Tendinopatia del tendine d'Achille</b><em>Dolore e rigidità sopra il tallone: serve pazienza, e funziona.</em></a><a class="voce" href="borsite-achillea.html"><b>Dolore inserzionale e borsite achillea</b><em>Quando il dolore è proprio sull'attacco al tallone.</em></a><a class="voce" href="tibiale-posteriore.html"><b>Tendinopatia del tibiale posteriore</b><em>Il tendine che sostiene l'arco del piede, e cosa succede quando cede.</em></a><a class="voce" href="impingement-anteriore.html"><b>Impingement anteriore della caviglia</b><em>Dolore davanti alla caviglia quando la si flette al massimo.</em></a><a class="voce" href="impingement-posteriore.html"><b>Impingement posteriore della caviglia</b><em>Dolore dietro la caviglia quando si punta il piede.</em></a><a class="voce" href="tunnel-tarsale.html"><b>Sindrome del tunnel tarsale</b><em>Bruciore e formicolio alla pianta del piede.</em></a><a class="voce" href="sever.html"><b>Morbo di Sever</b><em>Dolore al tallone nei ragazzi che crescono.</em></a><a class="voce" href="fascite-plantare.html"><b>Fascite plantare e sperone calcaneare</b><em>Il dolore sotto il tallone nei primi passi del mattino.</em></a><a class="voce" href="nervo-plantare.html"><b>Intrappolamento dei nervi plantari</b><em>Dolore al tallone che brucia o formicola: non è la fascia.</em></a><a class="voce" href="metatarsalgia.html"><b>Metatarsalgia</b><em>Il dolore sotto l'avampiede: un sintomo, prima che una diagnosi.</em></a><a class="voce" href="morton.html"><b>Neuroma di Morton</b><em>La sensazione di un sasso nella scarpa, con una scossa fra le dita.</em></a><a class="voce" href="alluce-tappeto.html"><b>Alluce da tappeto erboso (turf toe)</b><em>La distorsione della base dell'alluce negli sport di campo.</em></a><a class="voce" href="freiberg.html"><b>Malattia di Freiberg</b><em>Una sofferenza della testa del metatarso, tipica dell'adolescenza.</em></a></div></details>
   </div>
 </section>
-<main>
+<main id="contenuto">
   <div id="ricerca"></div>
 
   <div class="disc"><strong>Avvertenza.</strong> Le informazioni hanno scopo divulgativo e non sostituiscono la visita medica. In caso di dubbi o sintomi rivolgiti al tuo medico; in caso di emergenza chiama il 112.</div>

@@ -14,86 +14,139 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Atassia cerebellare — esercizi", "inLanguage": "it", "lastReviewed": "2026-11-23", "audience": {"@type": "MedicalAudience", "audienceType": "Patient"}, "image": "https://iltuofisiatra.it/og-pazienti.webp", "author": {"@type": "Person", "name": "Flavio Mignone", "honorificPrefix": "Dott.", "jobTitle": "Medico specialista in Medicina fisica e riabilitativa", "identifier": {"@type": "PropertyValue", "propertyID": "Iscrizione all'Ordine dei Medici Chirurghi e degli Odontoiatri di Catanzaro", "value": "7998"}, "url": "https://iltuofisiatra.it/"}, "publisher": {"@type": "Organization", "name": "iltuofisiatra.it", "url": "https://iltuofisiatra.it/"}}</script>
 <style>
+  /* --- colori del sito. In luce valgono quelli di sempre; al buio la
+         variante scura. Chi cambia un colore lo cambia qui. --- */
+  :root{
+    color-scheme:light dark;
+    --bianco-t:#fff;--blu-bd:#0f3d5e;--blu-sf:#0f3d5e;--blu-sf2:#15537f;
+    --blu-t:#0f3d5e;--blu-t2:#31506b;--blu-t3:#cfe6f5;--bordo:#dbe3e9;
+    --bordo-2:#e4eaee;--bordo-3:#eef2f5;--bordo-4:#c9d6de;--bordo-5:#b9c6d0;
+    --bordo-6:#e4ebf0;--bordo-7:#9cc0d8;--caldo-bd:#d8c3c3;--caldo-sf:#f6f1f1;
+    --caldo-t:#8a4b45;--caldo-t-2:#6d453f;--carta:#fff;--giallo-bd:#f0d58c;
+    --giallo-sf:#fff8e6;--giallo-sf-2:#fdf6e3;--giallo-t:#5a4a12;--giallo-t-2:#7a5c12;
+    --menta:#7fe0bf;--menta-sf:#7fe0bf;--pagina:#f4f7f9;--rosso-acc:#c0392b;
+    --rosso-bd:#e9a8a8;--rosso-bd-2:#f4cdc6;--rosso-sf:#fdecec;--rosso-sf-2:#fdeeec;
+    --rosso-t:#9b2c20;--rosso-t-2:#5c2b25;--rosso-t-3:#8e2f22;--rosso-t-4:#b3261e;
+    --tenue:#f7fafc;--tenue-2:#eceff2;--tenue-3:#eef3f6;--tenue-4:#f9fbfc;
+    --tenue-5:#eef4f9;--testo:#14212b;--testo-2:#44555f;--testo-3:#5b6b78;
+    --testo-4:#8896a2;--tratto:#9db4c4;--verde-bd-1:#9fd9c3;--verde-bd-2:#a9dcc6;
+    --verde-bd-3:#bfe6d6;--verde-bd-4:#cde8dd;--verde-sf:#1b8a6b;--verde-sf-1:#e3f5ee;
+    --verde-sf-2:#f2fbf7;--verde-sf-3:#eef8f3;--verde-sf-4:#f2f8f6;--verde-sf-5:#146b54;
+    --verde-t:#1b8a6b;--verde-t2:#146b54;--verde-t3:#124b3b;--verde-t4:#14694f;
+    --verde-t5:#1f5b48;--verde-t6:#3d6b5c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bianco-t:#f3f7fa;--blu-bd:#2b4a61;--blu-sf:#123b57;--blu-sf2:#17496d;
+      --blu-t:#8cc6ea;--blu-t2:#9ab8cf;--blu-t3:#cfe6f5;--bordo:#27333d;
+      --bordo-2:#232e37;--bordo-3:#212b34;--bordo-4:#2e3b45;--bordo-5:#35434e;
+      --bordo-6:#232e37;--bordo-7:#2f4a5e;--caldo-bd:#4a3c3c;--caldo-sf:#231e1e;
+      --caldo-t:#e0a79f;--caldo-t-2:#d9a79f;--carta:#141c24;--giallo-bd:#6d5c29;
+      --giallo-sf:#2a2415;--giallo-sf-2:#282214;--giallo-t:#ebd392;--giallo-t-2:#e3c87e;
+      --menta:#7fe0bf;--menta-sf:#2a6b58;--pagina:#0c1116;--rosso-acc:#e2705f;
+      --rosso-bd:#6b3a3a;--rosso-bd-2:#70403a;--rosso-sf:#2b1a1a;--rosso-sf-2:#2b1b19;
+      --rosso-t:#f0a094;--rosso-t-2:#e3b4ac;--rosso-t-3:#eda294;--rosso-t-4:#f49c90;
+      --tenue:#19232c;--tenue-2:#1b242c;--tenue-3:#1b242c;--tenue-4:#18212a;
+      --tenue-5:#1a242e;--testo:#e6edf3;--testo-2:#b9c6d0;--testo-3:#9eb0bd;
+      --testo-4:#8e9eab;--tratto:#7f93a2;--verde-bd-1:#2b5a4a;--verde-bd-2:#2b5a4a;
+      --verde-bd-3:#2f6151;--verde-bd-4:#2f6151;--verde-sf:#17493a;--verde-sf-1:#132a23;
+      --verde-sf-2:#101f1b;--verde-sf-3:#122520;--verde-sf-4:#111f1c;--verde-sf-5:#133f33;
+      --verde-t:#5ccba3;--verde-t2:#58c69f;--verde-t3:#7fd6b5;--verde-t4:#58c69f;
+      --verde-t5:#6ecfa9;--verde-t6:#8ccbb6;
+    }
+  }
+
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f9;color:#14212b;line-height:1.55}
-a{color:#1b8a6b}
-nav.sub{background:#fff;border-bottom:1px solid #dbe3e9;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px;position:sticky;top:0;z-index:20}
-nav.sub a{padding:7px 14px;border-radius:18px;text-decoration:none;color:#0f3d5e;font-weight:600;font-size:.9rem}
-nav.sub a.on{background:#0f3d5e;color:#fff}
-header{background:#0f3d5e;color:#fff;padding:34px 20px 36px}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--pagina);color:var(--testo);line-height:1.55}
+a{color:var(--verde-t)}
+nav.sub{background:var(--carta);border-bottom:1px solid var(--bordo);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px;position:sticky;top:0;z-index:20}
+nav.sub a{padding:7px 14px;border-radius:18px;text-decoration:none;color:var(--blu-t);font-weight:600;font-size:.9rem}
+nav.sub a.on{background:var(--blu-sf);color:var(--bianco-t)}
+header{background:var(--blu-sf);color:var(--bianco-t);padding:34px 20px 36px}
 header .in{max-width:780px;margin:0 auto}
 header h1{margin:0;font-size:1.8rem;letter-spacing:-.5px;line-height:1.2}
-header h1 span{color:#7fe0bf}
+header h1 span{color:var(--menta)}
 header p{margin:8px 0 0;opacity:.88;font-size:1rem}
 main{max-width:780px;margin:0 auto 46px;padding:26px 16px 0}
-section{background:#fff;border:1px solid #dbe3e9;border-radius:14px;padding:20px 24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,61,94,.06)}
-section h2{margin:0 0 10px;font-size:1.08rem;color:#0f3d5e}
+section{background:var(--carta);border:1px solid var(--bordo);border-radius:14px;padding:20px 24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,61,94,.06)}
+section h2{margin:0 0 10px;font-size:1.08rem;color:var(--blu-t)}
 section p{margin:0 0 10px}section p:last-child{margin-bottom:0}
 ol.ex{list-style:none;counter-reset:e;margin:0;padding:0}
-ol.ex li{counter-increment:e;position:relative;padding:0 0 18px 42px;margin-bottom:18px;border-bottom:1px solid #eef2f5}
+ol.ex li{counter-increment:e;position:relative;padding:0 0 18px 42px;margin-bottom:18px;border-bottom:1px solid var(--bordo-3)}
 ol.ex li:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
 ol.ex li::before{content:counter(e);position:absolute;left:0;top:1px;width:28px;height:28px;line-height:28px;
- text-align:center;border-radius:50%;background:#e3f5ee;color:#1b8a6b;font-weight:700;font-size:.88rem}
-ol.ex h3{margin:3px 0 6px;font-size:1rem;color:#14212b}
-ol.ex .dose{margin:8px 0 0;font-size:.9rem;color:#146b54;background:#e3f5ee;border-radius:8px;padding:7px 11px;display:inline-block}
+ text-align:center;border-radius:50%;background:var(--verde-sf-1);color:var(--verde-t);font-weight:700;font-size:.88rem}
+ol.ex h3{margin:3px 0 6px;font-size:1rem;color:var(--testo)}
+ol.ex .dose{margin:8px 0 0;font-size:.9rem;color:var(--verde-t2);background:var(--verde-sf-1);border-radius:8px;padding:7px 11px;display:inline-block}
 .box{border-radius:14px;padding:20px 24px;margin:0 0 16px;box-shadow:0 2px 8px rgba(15,61,94,.05)}
 .box h2{margin:0 0 10px;font-size:1.08rem}
 .box p{margin:0}
-.box.dolore{background:#e3f5ee;border:1px solid #bfe6d6}
-.box.dolore h2{color:#146b54}
-.box.rosso{background:#fdeeec;border:1px solid #f4cdc6}
-.box.rosso h2{color:#8e2f22}
-.box.serve{background:#fff8e6;border:1px solid #f0d58c}
-.mat{background:#e3f5ee;border:1px solid #bfe6d6;border-radius:14px;padding:20px 24px;margin:0 0 16px;box-shadow:0 2px 8px rgba(15,61,94,.05)}
-.mat > h2{margin:0 0 4px;font-size:1.08rem;color:#146b54}
-.mat > p.occhiello{margin:0 0 14px;font-size:.88rem;color:#3d6b5c}
-.mat article{background:#fff;border:1px solid #cde8dd;border-radius:11px;padding:15px 17px;margin-bottom:10px}
+.box.dolore{background:var(--verde-sf-1);border:1px solid var(--verde-bd-3)}
+.box.dolore h2{color:var(--verde-t2)}
+.box.rosso{background:var(--rosso-sf-2);border:1px solid var(--rosso-bd-2)}
+.box.rosso h2{color:var(--rosso-t-3)}
+.box.serve{background:var(--giallo-sf);border:1px solid var(--giallo-bd)}
+.mat{background:var(--verde-sf-1);border:1px solid var(--verde-bd-3);border-radius:14px;padding:20px 24px;margin:0 0 16px;box-shadow:0 2px 8px rgba(15,61,94,.05)}
+.mat > h2{margin:0 0 4px;font-size:1.08rem;color:var(--verde-t2)}
+.mat > p.occhiello{margin:0 0 14px;font-size:.88rem;color:var(--verde-t6)}
+.mat article{background:var(--carta);border:1px solid var(--verde-bd-4);border-radius:11px;padding:15px 17px;margin-bottom:10px}
 .mat article:last-child{margin-bottom:0}
-.mat h3{margin:0 0 3px;font-size:1rem;color:#14212b}
-.mat .chi{display:block;font-size:.84rem;color:#5b6b78;margin-bottom:9px}
+.mat h3{margin:0 0 3px;font-size:1rem;color:var(--testo)}
+.mat .chi{display:block;font-size:.84rem;color:var(--testo-3);margin-bottom:9px}
 .mat .lingua{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;
- color:#146b54;background:#e3f5ee;padding:2px 8px;border-radius:9px;margin-left:6px;vertical-align:1px}
-.mat .lingua.en{color:#7a5c12;background:#fdf6e3}
+ color:var(--verde-t2);background:var(--verde-sf-1);padding:2px 8px;border-radius:9px;margin-left:6px;vertical-align:1px}
+.mat .lingua.en{color:var(--giallo-t-2);background:var(--giallo-sf-2)}
 .mat p{margin:0 0 9px;font-size:.93rem}
-.mat p.nota{font-size:.87rem;color:#5b6b78;margin-bottom:11px}
-.mat a.scarica{display:inline-block;padding:9px 15px;border-radius:9px;background:#146b54;color:#fff;
+.mat p.nota{font-size:.87rem;color:var(--testo-3);margin-bottom:11px}
+.mat a.scarica{display:inline-block;padding:9px 15px;border-radius:9px;background:var(--verde-sf-5);color:var(--bianco-t);
  text-decoration:none;font-weight:600;font-size:.89rem}
-.mat a.scarica:hover{background:#1b8a6b}
-.box.serve h2{color:#5a4a12}
-.box.serve p{color:#5a4a12}
+.mat a.scarica:hover{background:var(--verde-sf)}
+.box.serve h2{color:var(--giallo-t)}
+.box.serve p{color:var(--giallo-t)}
 ul.pt{margin:0;padding-left:20px}
 ul.pt li{margin-bottom:8px}ul.pt li:last-child{margin-bottom:0}
-.fonte{font-size:.86rem;color:#5b6b78}
-.rc-rel{background:#fff;border:1px solid #dbe3e9;border-radius:14px;padding:20px 22px;margin:0 0 16px;box-shadow:0 2px 8px rgba(15,61,94,.06)}
-.rc-rel h2{margin:0 0 6px;font-size:1.05rem;color:#0f3d5e}
-.rc-rel > p{margin:0 0 14px;font-size:.88rem;color:#5b6b78}
+.fonte{font-size:.86rem;color:var(--testo-3)}
+.rc-rel{background:var(--carta);border:1px solid var(--bordo);border-radius:14px;padding:20px 22px;margin:0 0 16px;box-shadow:0 2px 8px rgba(15,61,94,.06)}
+.rc-rel h2{margin:0 0 6px;font-size:1.05rem;color:var(--blu-t)}
+.rc-rel > p{margin:0 0 14px;font-size:.88rem;color:var(--testo-3)}
 .rc-rel ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.rc-rel a{display:inline-block;background:#f7fafc;border:1px solid #dbe3e9;border-radius:20px;padding:9px 15px;
- text-decoration:none;color:#0f3d5e;font-weight:600;font-size:.89rem;line-height:1.3}
-.rc-rel a:hover{border-color:#7fe0bf;background:#f2fbf7}
-.disc{background:#fff8e6;border:1px solid #f0d58c;border-radius:12px;padding:14px 16px;font-size:.88rem;color:#5a4a12;margin:16px 0 0}
-.agg{font-size:.84rem;color:#5b6b78;margin:14px 0 0}
-.stampa{display:inline-block;margin-top:12px;padding:9px 15px;border-radius:9px;border:1px solid #0f3d5e;background:#fff;
- color:#0f3d5e;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
-footer{text-align:center;color:#5b6b78;font-size:.82rem;padding:0 16px 34px}
-:focus-visible{outline:3px solid #1b8a6b;outline-offset:2px}
+.rc-rel a{display:inline-block;background:var(--tenue);border:1px solid var(--bordo);border-radius:20px;padding:9px 15px;
+ text-decoration:none;color:var(--blu-t);font-weight:600;font-size:.89rem;line-height:1.3}
+.rc-rel a:hover{border-color:var(--menta);background:var(--verde-sf-2)}
+.disc{background:var(--giallo-sf);border:1px solid var(--giallo-bd);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--giallo-t);margin:16px 0 0}
+.agg{font-size:.84rem;color:var(--testo-3);margin:14px 0 0}
+.stampa{display:inline-block;margin-top:12px;padding:9px 15px;border-radius:9px;border:1px solid var(--blu-bd);background:var(--carta);
+ color:var(--blu-t);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+footer{text-align:center;color:var(--testo-3);font-size:.82rem;padding:0 16px 34px}
+:focus-visible{outline:3px solid var(--verde-t);outline-offset:2px}
 @media print{
- body{background:#fff}
+ body{background:var(--carta)}
  nav.sub,.stampa,.rc-rel,section.rc-coda{display:none}
  .mat a.scarica{display:none}
  .mat a.url{font-size:.8rem;word-break:break-all}
- header{background:#fff;color:#14212b;padding:0 0 14px;border-bottom:2px solid #0f3d5e}
- header h1 span{color:#14212b}header .in{max-width:none}
+ header{background:var(--carta);color:var(--testo);padding:0 0 14px;border-bottom:2px solid var(--blu-bd)}
+ header h1 span{color:var(--testo)}header .in{max-width:none}
  main{max-width:none;padding:14px 0 0}
- section,.box{box-shadow:none;border:none;border-top:1px solid #dbe3e9;border-radius:0;padding:12px 0;margin-bottom:0;break-inside:avoid}
- .box.serve,.box.rosso,.box.dolore{border:1px solid #c9d6de;padding:12px;margin:10px 0}
+ section,.box{box-shadow:none;border:none;border-top:1px solid var(--bordo);border-radius:0;padding:12px 0;margin-bottom:0;break-inside:avoid}
+ .box.serve,.box.rosso,.box.dolore{border:1px solid var(--bordo-4);padding:12px;margin:10px 0}
  ol.ex li{break-inside:avoid}
  @page{margin:16mm}
 }
+
+  /* --- accessibilita --- */
+  .salta{position:absolute;left:-9999px;top:0;z-index:200;background:var(--blu-sf);color:var(--bianco-t);
+   padding:13px 20px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
+  .salta:focus{left:0}
+  :focus-visible{outline:3px solid var(--verde-t);outline-offset:2px;border-radius:4px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+     transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
 </style>
 </head>
 
 <body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 <nav class="sub"><a href="index.html">&larr; iltuofisiatra.it</a><a href="pazienti.html">Area pazienti</a><a href="patologie.html">Patologie</a><a href="procedure.html">Procedure</a><a href="esercizi.html" class="on">Esercizi</a></nav>
 
 <header><div class="in">
@@ -101,7 +154,7 @@ footer{text-align:center;color:#5b6b78;font-size:.82rem;padding:0 16px 34px}
   <p>training coordinativo intensivo</p>
 </div></header>
 
-<main>
+<main id="contenuto">
   <div class="mat">
     <h2>Materiale pronto da consegnare</h2>
     <p class="occhiello">Schede ed opuscoli già pubblicati da enti accreditati, gratuiti, da scaricare e dare al paziente. Verificati il 23 novembre 2026.</p>
