@@ -1,46 +1,709 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Area riservata — iltuofisiatra.it</title>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wizard Vitamina D — Nota AIFA 96</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f9;color:#14212b;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.box{background:#fff;border:1px solid #dbe3e9;border-radius:14px;padding:28px;max-width:400px;width:100%;box-shadow:0 2px 8px rgba(15,61,94,.06)}
-.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.4px;color:#0f3d5e;margin-bottom:14px}.logo span{color:#1b8a6b}
-h1{font-size:1.05rem;margin:0 0 6px}p{margin:0 0 16px;color:#5b6b78;font-size:.9rem}
-input{width:100%;padding:11px 12px;border:1px solid #b9c6d0;border-radius:9px;font-size:1rem}
-button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:9px;background:#0f3d5e;color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
-button:disabled{opacity:.6}.err{color:#b3261e;font-size:.88rem;margin-top:10px;min-height:1.2em}
-a{color:#0f3d5e;font-size:.85rem}
-</style></head><body>
-<div class="box" id="gate"><div class="logo">il<span>tuo</span>fisiatra.it</div>
-<h1>Area riservata agli operatori</h1><p>Inserisci la password per accedere. Il contenuto viene decifrato sul tuo dispositivo.</p>
-<form id="f"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" autofocus><button id="b">Accedi</button></form>
-<div class="err" id="e"></div><p style="margin:14px 0 0"><a href="index.html">← Torna alla home</a></p></div>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f3;color:#1a1a1a;font-size:14px;line-height:1.5}
+header{background:#2E7D32;color:#fff;padding:12px 18px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px}
+header h1{font-size:15px;font-weight:700;flex:1}
+header span{font-size:10px;opacity:.75}
+.wrap{max-width:660px;margin:0 auto;padding:14px}
+.prog-label{font-size:11px;color:#666;margin-bottom:4px}
+.prog-bar{height:5px;background:#ddd;border-radius:3px;margin-bottom:14px;overflow:hidden}
+.prog-fill{height:100%;background:#2E7D32;border-radius:3px;transition:width .3s}
+.step{display:none}.step.active{display:block}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.stitle{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.q{font-size:15px;font-weight:600;color:#111;margin-bottom:8px;line-height:1.45}
+.qsub{font-size:12px;color:#666;margin-bottom:10px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{background:#f0f7f0;border:1px solid #a5c8a5;border-radius:8px;padding:10px 13px;font-size:13px;color:#1a3a1a;cursor:pointer;text-align:left;transition:background .12s;line-height:1.4}
+.opt:hover{background:#c8e6c9;border-color:#2E7D32}
+.back{background:none;border:none;color:#888;font-size:12px;cursor:pointer;padding:6px 0 0;text-decoration:underline}
+.back:hover{color:#2E7D32}
+.note{background:#E8F5E9;border-left:4px solid #4CAF50;padding:8px 11px;font-size:12px;color:#1B5E20;border-radius:0 6px 6px 0;margin-top:8px;line-height:1.5}
+.warn{background:#FFF8E1;border-left:4px solid #FFC107;padding:8px 11px;font-size:12px;color:#7B4F00;border-radius:0 6px 6px 0;margin-top:8px;line-height:1.5}
+.danger{background:#FFEBEE;border-left:4px solid #F44336;padding:8px 11px;font-size:12px;color:#7B1E1E;border-radius:0 6px 6px 0;margin-top:8px;line-height:1.5}
+/* result cards */
+.rcard{border-radius:9px;padding:11px 14px;margin-bottom:10px}
+.rcard-green{background:#E8F5E9;border:1.5px solid #66BB6A}
+.rcard-amber{background:#FFF8E1;border:1.5px solid #FFD54F}
+.rcard-red{background:#FFEBEE;border:1.5px solid #EF9A9A}
+.rcard-blue{background:#E3F2FD;border:1.5px solid #90CAF9}
+.rcard-green .rt{color:#1B5E20;font-size:13px;font-weight:700;margin-bottom:3px}
+.rcard-amber .rt{color:#7B4F00;font-size:13px;font-weight:700;margin-bottom:3px}
+.rcard-red .rt{color:#7B1E1E;font-size:13px;font-weight:700;margin-bottom:3px}
+.rcard-blue .rt{color:#0D47A1;font-size:13px;font-weight:700;margin-bottom:3px}
+.rcard-green .rb{color:#2E7D32;font-size:12px;line-height:1.5}
+.rcard-amber .rb{color:#7B4F00;font-size:12px;line-height:1.5}
+.rcard-red .rb{color:#C62828;font-size:12px;line-height:1.5}
+.rcard-blue .rb{color:#1565C0;font-size:12px;line-height:1.5}
+/* scheda RX */
+.rx-card{background:#fff;border:2px solid #2E7D32;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.rx-title{font-size:13px;font-weight:700;color:#2E7D32;margin-bottom:10px;border-bottom:1px solid #c8e6c9;padding-bottom:6px}
+.rx-block{background:#F1F8E9;border-radius:8px;padding:11px 13px;margin-bottom:8px;border-left:4px solid #66BB6A}
+.rx-block.fuori{background:#FFF8E1;border-left-color:#FFC107}
+.rx-block:last-child{margin-bottom:0}
+.rx-nome{font-size:14px;font-weight:700;color:#111;margin-bottom:2px}
+.rx-com{font-size:11px;color:#2E7D32;font-weight:700;margin-bottom:6px}
+.rx-com.fuori{color:#7B4F00}
+.rx-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.pill-g{background:#2E7D32;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block}
+.pill-a{background:#558B2F;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block}
+.pill-o{background:#F57F17;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block}
+.rx-detail{font-size:12px;color:#333;line-height:1.6;margin-top:4px}
+.rx-target{font-size:12px;color:#1B5E20;background:#DCEDC8;border-radius:6px;padding:4px 9px;margin-top:5px;display:inline-block;font-weight:700}
+.rx-target.amber{background:#FFF9C4;color:#7B4F00}
+.rx-warn{font-size:11px;color:#7B1E1E;background:#FFEBEE;border-radius:6px;padding:3px 8px;margin-top:4px;display:block}
+.rx-fuori-nota{font-size:11px;color:#7B4F00;background:#FFF8E1;border:1px solid #FFD54F;border-radius:6px;padding:4px 9px;margin-bottom:6px;display:block;font-weight:700}
+/* chips riepilogo */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chip{background:#f0f7f0;border:1px solid #c8e6c9;border-radius:6px;padding:2px 8px;font-size:11px;color:#2E7D32}
+.chip span{color:#111;font-weight:700}
+/* bottone reset */
+.new-btn{display:block;width:100%;background:#2E7D32;color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center}
+.new-btn:hover{background:#1B5E20}
+label.ci-label{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;cursor:pointer;line-height:1.4;color:#1a1a1a;padding:7px 0;border-bottom:1px solid #f0f0f0}
+label.ci-label:last-child{border-bottom:none}
+label.ci-label input{margin-top:2px;flex-shrink:0;width:16px;height:16px}
+.go-btn{background:#2E7D32;color:#fff;border:none;border-radius:8px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;width:100%}
+.go-btn:hover{background:#1B5E20}
+.soglie-box{background:#fff;border:1.5px solid #81C784;border-radius:8px;padding:10px 13px;font-size:12.5px;line-height:1.9;margin-bottom:10px}
+.rx-sched{margin-top:8px;border-top:1px dashed #c5e1a5;padding-top:7px}
+.rx-sched b{font-size:10px;font-weight:700;color:#2E7D32;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.rx-opt{font-size:12px;color:#222;line-height:1.55;padding:4px 0 4px 15px;position:relative;border-bottom:1px solid #e3ecd8}
+.rx-opt:last-child{border-bottom:0}
+.rx-opt:before{content:"\25B8";position:absolute;left:1px;color:#66BB6A;font-size:11px}
+details.pront{background:#fff;border:1px solid #ddd;border-radius:10px;padding:11px 14px;margin-bottom:10px}
+details.pront summary{font-size:12px;font-weight:700;color:#0f3d5e;cursor:pointer;list-style:none}
+details.pront summary::-webkit-details-marker{display:none}
+details.pront summary:before{content:"\25B8 ";color:#2E7D32}
+details.pront[open] summary:before{content:"\25BE "}
+.pront-sez{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 2px}
+.ftab{width:100%;border-collapse:collapse;font-size:11.5px}
+.ftab th{text-align:left;background:#f2f6f8;color:#666;font-weight:700;padding:4px 6px;border-bottom:1px solid #dde5ea}
+.ftab td{padding:5px 6px;border-bottom:1px solid #eef2f5;vertical-align:top;line-height:1.45}
+.ftab td:first-child{font-weight:700;color:#111}
+.ftab td.ftab-com{color:#2E7D32}
+.pront-note{font-size:11px;color:#666;line-height:1.5;margin-top:10px;border-top:1px solid #eee;padding-top:7px}
+</style>
+</head>
+<body>
+<a href="../../" style="position:fixed;top:6px;right:8px;z-index:9999;background:#0f3d5e;color:#fff;font:600 12px system-ui,sans-serif;padding:6px 10px;border-radius:14px;text-decoration:none;opacity:.9">← iltuofisiatra.it</a>
+
+<header>
+  <h1>&#9651; Wizard Vitamina D — Nota AIFA 96</h1>
+  <span>Determina AIFA n.48/2023 — GU n.43 del 20/02/2023</span>
+</header>
+<div class="wrap">
+
+<div class="prog-label" id="prog-label">Passo 1 di 5</div>
+<div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:20%"></div></div>
+
+<!-- STEP 1: Gruppo A -->
+<div id="step1" class="step active">
+  <div class="card">
+    <div class="stitle">Gruppo A — Prescrizione senza dosaggio 25(OH)D — passo 1 di 5</div>
+    <p class="q">Il paziente rientra in una di queste categorie?</p>
+    <p class="qsub">In queste condizioni la vitamina D è rimborsata SSN <strong>senza bisogno del dosaggio della 25(OH)D</strong></p>
+    <div class="opts">
+      <button class="opt" onclick="set('gruppoA','istituz');go('result')">Persona <strong>istituzionalizzata</strong> (RSA, lungodegenza, casa di riposo)</button>
+      <button class="opt" onclick="set('gruppoA','allettata');go('result')">Gravi <strong>deficit motori o allettata</strong> al proprio domicilio</button>
+      <button class="opt" onclick="set('gruppoA','gravid');go('result')">Donna in <strong>gravidanza o in allattamento</strong></button>
+      <button class="opt" onclick="set('gruppoA','osteo_nonrem');go('result')">Osteoporosi da qualsiasi causa <strong>non candidata</strong> a terapia remineralizzante (Nota 79)</button>
+      <button class="opt" onclick="set('gruppoA','no');go(2)">Nessuna delle condizioni sopra &#8594; valutare Gruppo B</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2: dosaggio disponibile? -->
+<div id="step2" class="step">
+  <div class="card">
+    <div class="stitle">Gruppo B — passo 2 di 5</div>
+    <p class="q">È disponibile il valore di 25(OH)D sierica?</p>
+    <p class="qsub">Il dosaggio va eseguito solo in presenza di sintomi o fattori di rischio specifici — non è un esame di routine</p>
+    <div class="opts">
+      <button class="opt" onclick="set('dosagg','si');go(3)">Sì — ho il valore numerico</button>
+      <button class="opt" onclick="set('dosagg','no');go('no_dosagg')">No — dosaggio non eseguito</button>
+    </div>
+    <button class="back" onclick="go(1)">&#8592; Indietro</button>
+  </div>
+</div>
+
+<!-- STEP no_dosagg -->
+<div id="step_no_dosagg" class="step">
+  <div class="card">
+    <div class="stitle">Dosaggio non disponibile — passo 2b di 5</div>
+    <p class="q">Sono presenti sintomi o fattori di rischio per carenza di vitamina D?</p>
+    <div class="opts">
+      <button class="opt" onclick="set('sintomi_risk','si');go(4_nd)">Sì — presente almeno una condizione</button>
+      <button class="opt" onclick="set('sintomi_risk','no');go('result')">No — paziente asintomatico senza fattori di rischio</button>
+    </div>
+    <div class="note">
+      <strong>Sintomi:</strong> astenia intensa, mialgie, dolori ossei diffusi o localizzati, frequenti cadute immotivate<br>
+      <strong>Fattori di rischio che indicano il dosaggio:</strong> candidati a terapia remineralizzante (Nota 79) • malassorbimento intestinale • farmaci interferenti cronici (antiepilettici, glucocorticoidi, antiretrovirali, antimicotici, colestiramina, orlistat) • PTH elevato / iperparatiroidismo
+    </div>
+    <button class="back" onclick="go(2)">&#8592; Indietro</button>
+  </div>
+</div>
+
+<!-- STEP 3: valore 25(OH)D -->
+<div id="step3" class="step">
+  <div class="card">
+    <div class="stitle">Valore 25(OH)D sierica — passo 3 di 5</div>
+    <p class="q">Qual è il valore di 25(OH)D?</p>
+    <div class="soglie-box">
+      <strong style="color:#1B5E20">Soglie Nota 96 (agg. 2023):</strong><br>
+      <span style="color:#C62828;font-weight:700">&lt;12 ng/mL</span> (&lt;30 nmol/L) — carenza grave: indicazione in qualsiasi condizione<br>
+      <span style="color:#7B4F00;font-weight:700">12–20 ng/mL</span> (30–50 nmol/L) — carenza moderata: indicazione solo con sintomi, farmaci interferenti o malassorbimento<br>
+      <span style="color:#7B4F00;font-weight:700">20–30 ng/mL</span> (50–75 nmol/L) — "insufficienza": indicazione solo con iperparatiroidismo o osteoporosi in remineralizzante<br>
+      <span style="color:#1B5E20;font-weight:700">&gt;30 ng/mL</span> (&gt;75 nmol/L) — livelli adeguati: nessuna indicazione
+    </div>
+    <div class="opts">
+      <button class="opt" onclick="set('val','lt12');go(4)">&lt;12 ng/mL (o &lt;30 nmol/L) — carenza grave</button>
+      <button class="opt" onclick="set('val','12_20');go(4)">12–20 ng/mL (30–50 nmol/L) — carenza moderata</button>
+      <button class="opt" onclick="set('val','20_30');go(4)">20–30 ng/mL (50–75 nmol/L) — cosiddetta "insufficienza"</button>
+      <button class="opt" onclick="set('val','gt30');go('result')">&gt;30 ng/mL (&gt;75 nmol/L) — livelli adeguati</button>
+    </div>
+    <button class="back" onclick="go(2)">&#8592; Indietro</button>
+  </div>
+</div>
+
+<!-- STEP 4: condizione clinica (con dosaggio) -->
+<div id="step4" class="step">
+  <div class="card">
+    <div class="stitle">Condizione clinica — passo 4 di 5</div>
+    <p class="q" id="q4">Quale condizione clinica è presente?</p>
+    <div class="opts" id="opts4"></div>
+    <button class="back" onclick="go(3)">&#8592; Indietro</button>
+  </div>
+</div>
+
+<!-- STEP 4nd: condizione clinica (senza dosaggio, sintomi presenti) -->
+<div id="step4_nd" class="step">
+  <div class="card">
+    <div class="stitle">Condizione clinica — passo 3b di 5</div>
+    <p class="q">Quale condizione è presente?</p>
+    <div class="opts">
+      <button class="opt" onclick="set('cond','sintomi_nd');go('result')">Sintomi da ipovitaminosi (astenia, mialgie, dolori ossei, cadute)</button>
+      <button class="opt" onclick="set('cond','farmaci_nd');go('result')">Farmaci interferenti cronici (antiepilettici, GCS, antiretrovirali, antimicotici, colestiramina, orlistat)</button>
+      <button class="opt" onclick="set('cond','malassorbimento_nd');go('result')">Malassorbimento intestinale (celiachia, IBD, bypass gastrico, ecc.)</button>
+      <button class="opt" onclick="set('cond','iperPTH_nd');go('result')">Iperparatiroidismo (primario o secondario)</button>
+      <button class="opt" onclick="set('cond','osteo_rem_nd');go('result')">Osteoporosi candidata a terapia remineralizzante (Nota 79)</button>
+    </div>
+    <button class="back" onclick="go('no_dosagg')">&#8592; Indietro</button>
+  </div>
+</div>
+
+<!-- STEP 5: modificatori dose -->
+<div id="step5" class="step">
+  <div class="card">
+    <div class="stitle">Fattori modificatori della dose — passo 5 di 5</div>
+    <p class="q">Sono presenti condizioni che richiedono dosi maggiori o una formulazione diversa?</p>
+    <div class="opts">
+      <button class="opt" onclick="set('dosemod','malass');go('result')">Malassorbimento intestinale grave (celiachia attiva, bypass gastrico, IBD grave, resezione intestinale)</button>
+      <button class="opt" onclick="set('dosemod','obeso');go('result')">Obesità (BMI &gt;30) — maggiore sequestro nel tessuto adiposo</button>
+      <button class="opt" onclick="set('dosemod','farmaci_int');go('result')">Farmaci interferenti (antiepilettici, glucocorticoidi, antiretrovirali, antimicotici, colestiramina, orlistat)</button>
+      <button class="opt" onclick="set('dosemod','no');go('result')">Nessuna delle condizioni sopra</button>
+    </div>
+    <button class="back" onclick="go(4)">&#8592; Indietro</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="step_result" class="step">
+  <div id="result-content"></div>
+  <button class="new-btn" onclick="resetAll()">&#8635; &nbsp; NUOVO PAZIENTE</button>
+  <div style="height:20px"></div>
+</div>
+
+</div>
 <script>
-(function(){
-const P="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",IT=600000;
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function key(pw,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:IT,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"])}
-async function dec(buf,pw){const a=new Uint8Array(buf);const k=await key(pw,a.slice(0,16));return crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(16,28)},k,a.slice(28))}
-function hook(pw){
- document.addEventListener("click",async ev=>{
-  const a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;
-  let u;try{u=new URL(a.getAttribute("href"),location.href)}catch(x){return}
-  if(u.origin!==location.origin||!/\.pdf$/i.test(u.pathname))return;
-  ev.preventDefault();const w=window.open("","_blank");
-  try{const r=await fetch(u.pathname.split("/").pop()+"?v="+Date.now());const d=await dec(await r.arrayBuffer(),pw);
-   const url=URL.createObjectURL(new Blob([d],{type:"application/pdf"}));if(w)w.location=url;else location.href=url}
-  catch(x){if(w)w.close();alert("Impossibile aprire il PDF.")}
- },true);
+var P={};
+function set(k,v){P[k]=v;}
+function get(k){return P[k]||'';}
+
+function setProgress(n,tot){
+  tot=tot||5;
+  document.getElementById('prog-fill').style.width=Math.round(n/tot*100)+'%';
+  document.getElementById('prog-label').textContent='Passo '+n+' di '+tot;
 }
-async function open_(pw){
- const html=new TextDecoder().decode(await dec(b64(P),pw));
- try{sessionStorage.setItem("ltf_pw",pw)}catch(x){}
- document.open();document.write(html);document.close();hook(pw);
+
+function showStep(id){
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active');});
+  var key;
+  if(id==='result') key='step_result';
+  else if(typeof id==='number') key='step'+id;
+  else if(id==='4_nd'||id===4) key=(id===4)?'step4':'step4_nd';
+  else if(typeof id==='string'&&id.indexOf('step')===0) key=id;
+  else key='step_'+id;
+  var el=document.getElementById(key);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
 }
-const f=document.getElementById("f"),e=document.getElementById("e"),bt=document.getElementById("b");
-f.addEventListener("submit",async ev=>{ev.preventDefault();e.textContent="";bt.disabled=true;bt.textContent="Verifica…";
- try{await open_(document.getElementById("pw").value)}catch(x){e.textContent="Password errata.";bt.disabled=false;bt.textContent="Accedi"}});
-let s=null;try{s=sessionStorage.getItem("ltf_pw")}catch(x){}
-if(s)open_(s).catch(()=>{try{sessionStorage.removeItem("ltf_pw")}catch(x){}});
-})();
-</script></body></html>
+
+function go(id){
+  var pMap={1:1,2:2,'no_dosagg':2,3:3,4:4,'4_nd':3,5:5,'result':5,'result_nd':5};
+  // build step4 options when needed
+  if(id===4) buildStep4();
+  setProgress(pMap[id]||id);
+  showStep(id);
+  if(id==='result') buildResult();
+}
+
+function buildStep4(){
+  var val=get('val');
+  var opts='';
+  if(val==='lt12'){
+    opts='<button class="opt" onclick="set(\'cond\',\'sintomi\');go(5)">Sintomi attribuibili a ipovitaminosi (astenia, mialgie, dolori, cadute)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'farmaci\');go(5)">Farmaci interferenti cronici (antiepilettici, GCS, antiretrovirali, antimicotici, colestiramina, orlistat)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'malassorbimento\');go(5)">Malassorbimento intestinale (celiachia, IBD, bypass gastrico, ecc.)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'iperPTH\');go(5)">Iperparatiroidismo (primario o secondario)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'osteo_rem\');go(5)">Osteoporosi candidata a terapia remineralizzante (Nota 79)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'nessuna\');go(5)">Nessuna condizione specifica — riscontro occasionale</button>';
+  } else if(val==='12_20'){
+    opts='<button class="opt" onclick="set(\'cond\',\'sintomi\');go(5)">Sintomi attribuibili a ipovitaminosi (astenia intensa, mialgie, dolori ossei, cadute)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'farmaci\');go(5)">Farmaci interferenti cronici</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'malassorbimento\');go(5)">Malassorbimento intestinale</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'nessuna\');go(5)">Riscontro occasionale senza sintomi né condizioni specifiche</button>';
+  } else if(val==='20_30'){
+    opts='<button class="opt" onclick="set(\'cond\',\'iperPTH\');go(5)">Iperparatiroidismo (primario o secondario)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'osteo_rem\');go(5)">Osteoporosi o osteopatia candidata a terapia remineralizzante (Nota 79)</button>'+
+         '<button class="opt" onclick="set(\'cond\',\'nessuna\');go(5)">Nessuna delle due — riscontro occasionale o sintomi generici</button>';
+  }
+  document.getElementById('opts4').innerHTML=opts;
+}
+
+/* ==================== BUILD RESULT ==================== */
+function buildResult(){
+  var ga=get('gruppoA'), val=get('val'), cond=get('cond'), dm=get('dosemod');
+  var sintRisk=get('sintomi_risk'), dosagg=get('dosagg');
+  var h='';
+
+  // riepilogo
+  h+='<div class="card"><div class="stitle">Riepilogo valutazione</div><div class="chips">';
+  if(ga&&ga!=='no') h+=chip('Gruppo A',{istituz:'Istituzionalizzato',allettata:'Deficit motori/allettato',gravid:'Gravidanza/allattamento',osteo_nonrem:'Osteoporosi non remineralizzante'}[ga]);
+  if(val) h+=chip('25(OH)D',{'lt12':'&lt;12 ng/mL','12_20':'12–20 ng/mL','20_30':'20–30 ng/mL','gt30':'&gt;30 ng/mL'}[val]);
+  if(cond) h+=chip('Condizione',{sintomi:'Sintomatico',farmaci:'Farmaci interferenti',malassorbimento:'Malassorbimento',iperPTH:'Iperparatiroidismo',osteo_rem:'Osteoporosi remineralizzante',nessuna:'Riscontro occasionale',sintomi_nd:'Sintomi (no dosagg.)',farmaci_nd:'Farmaci interferenti (no dosagg.)',malassorbimento_nd:'Malassorbimento (no dosagg.)',iperPTH_nd:'IperPTH (no dosagg.)',osteo_rem_nd:'Osteoporosi remineralizzante (no dosagg.)'}[cond]||cond);
+  if(dm&&dm!=='no') h+=chip('Mod. dose',{malass:'Malassorbimento grave',obeso:'Obesit\u00e0',farmaci_int:'Farmaci interferenti'}[dm]);
+  if(sintRisk) h+=chip('Sintomi/rischio',sintRisk==='si'?'S\u00ec':'No');
+  h+='</div></div>';
+
+  // CASI SPECIALI
+  // no dosaggio, no sintomi
+  if(dosagg==='no'&&sintRisk==='no'){
+    h+='<div class="rcard rcard-red"><div class="rt">&#10007; Dosaggio non indicato — non in Nota 96</div>';
+    h+='<div class="rb">Paziente asintomatico senza fattori di rischio: n\u00e9 il dosaggio n\u00e9 la prescrizione di vitamina D a carico SSN sono appropriati.</div></div>';
+    h+='<div class="warn"><strong>Nota 96:</strong> lo screening nella popolazione generale \u00e8 esplicitamente inappropriato. Lo studio VITAL (25.871 soggetti, 5,3 anni) ha dimostrato che 2000 UI/die di vitamina D non riducono il rischio di frattura nemmeno nei soggetti con 25(OH)D &lt;12 ng/mL. La prescrizione rimane possibile ma <strong>a carico del paziente (classe C).</strong></div>';
+    h+=avvertenze_generali(true);
+    document.getElementById('result-content').innerHTML=h; return;
+  }
+
+  // valore >30
+  if(val==='gt30'){
+    h+='<div class="rcard rcard-red"><div class="rt">&#10007; Nessuna indicazione — 25(OH)D &gt;30 ng/mL</div>';
+    h+='<div class="rb">Livelli gi\u00e0 adeguati. Il trattamento non \u00e8 indicato n\u00e9 rimborsato SSN.</div></div>';
+    h+='<div class="danger"><strong>Curva a V (Nota 96):</strong> livelli elevati di 25(OH)D (oltre 40–45 ng/mL) si associano ad aumento di mortalit\u00e0, rischio di cancro prostatico e pancreatico. Non perseguire livelli superiori al range fisiologico. Evitare sovradosaggi.</div>';
+    h+=avvertenze_generali(true);
+    document.getElementById('result-content').innerHTML=h; return;
+  }
+
+  // GRUPPO A
+  if(ga&&ga!=='no'){
+    var titoli={istituz:'Persona istituzionalizzata',allettata:'Gravi deficit motori o allettata al domicilio',gravid:'Donna in gravidanza o in allattamento',osteo_nonrem:'Osteoporosi non candidata a terapia remineralizzante'};
+    h+='<div class="rcard rcard-green"><div class="rt">&#10003; Prescrizione SSN rimborsabile — Gruppo A (senza dosaggio 25(OH)D)</div>';
+    h+='<div class="rb">'+titoli[ga]+'</div></div>';
+    h+=buildRxGruppoA(ga);
+    h+=avvertenze_generali();
+    document.getElementById('result-content').innerHTML=h; return;
+  }
+
+  // GRUPPO B — con dosaggio
+  var rimborsabile=false, motivazione='';
+  if(val==='lt12'){
+    rimborsabile=true;
+    motivazione='25(OH)D &lt;12 ng/mL: carenza grave. Indicazione al trattamento <strong>con o senza sintomi</strong>, in qualsiasi condizione clinica.';
+  } else if(val==='12_20'){
+    if(cond==='sintomi'||cond==='farmaci'||cond==='malassorbimento'){
+      rimborsabile=true;
+      var mmap={sintomi:'25(OH)D &lt;20 ng/mL + sintomi attribuibili a ipovitaminosi',farmaci:'25(OH)D &lt;20 ng/mL + terapia cronica con farmaci interferenti',malassorbimento:'25(OH)D &lt;20 ng/mL + malattia con malassorbimento intestinale'};
+      motivazione=mmap[cond];
+    } else {
+      rimborsabile=false;
+      motivazione='25(OH)D 12–20 ng/mL senza sintomi n\u00e9 condizioni specifiche. La Nota 96 (agg. 2023) ha abbassato la soglia di rimborso da 20 a 12 ng/mL per il riscontro occasionale asintomatico.';
+    }
+  } else if(val==='20_30'){
+    if(cond==='iperPTH'||cond==='osteo_rem'){
+      rimborsabile=true;
+      var mmap2={iperPTH:'25(OH)D &lt;30 ng/mL + iperparatiroidismo (primario o secondario)',osteo_rem:'25(OH)D &lt;30 ng/mL + osteoporosi/osteopatia candidata a terapia remineralizzante (Nota 79)'};
+      motivazione=mmap2[cond];
+    } else {
+      rimborsabile=false;
+      motivazione='25(OH)D 20–30 ng/mL senza iperparatiroidismo n\u00e9 osteoporosi in terapia remineralizzante. La cosiddetta "insufficienza" in questa fascia NON \u00e8 un\'indicazione di trattamento: la Nota 96 afferma esplicitamente che questa definizione "non \u00e8 scientificamente accettabile" come base per trattamenti routinari.';
+    }
+  }
+
+  // GRUPPO B — senza dosaggio ma con sintomi/rischio
+  var nd=(dosagg==='no'&&sintRisk==='si');
+  if(nd){
+    rimborsabile=false; // non possiamo confermare senza valore
+    h+='<div class="rcard rcard-amber"><div class="rt">&#8505; Eseguire il dosaggio di 25(OH)D prima di prescrivere</div>';
+    h+='<div class="rb">Sintomi o fattori di rischio presenti: il dosaggio \u00e8 appropriato e necessario per definire la rimborsabilit\u00e0 SSN.</div></div>';
+    h+=buildRxNoDosagg(cond);
+    h+=avvertenze_generali();
+    document.getElementById('result-content').innerHTML=h; return;
+  }
+
+  if(rimborsabile){
+    h+='<div class="rcard rcard-green"><div class="rt">&#10003; Prescrizione SSN rimborsabile — Gruppo B</div><div class="rb">'+motivazione+'</div></div>';
+    h+=buildRxGruppoB(val,cond,dm);
+  } else {
+    h+='<div class="rcard rcard-red"><div class="rt">&#10007; Non rimborsabile SSN — fuori dai criteri della Nota 96</div><div class="rb">'+motivazione+'</div></div>';
+    h+=buildRxFuoriNota(val,cond,dm);
+  }
+
+  h+=avvertenze_generali();
+  document.getElementById('result-content').innerHTML=h;
+}
+
+/* ==================== PRONTUARIO E SCHEDE FARMACO ==================== */
+
+/* Formulazioni dei medicinali in fascia A con Nota 96 (medicinali, non integratori).
+   Fonti: RCP dei singoli prodotti e schede AIFA. */
+var FORM = {
+  d3: [
+    ['Gocce orali 10.000 UI/mL', '1 goccia = 250 UI · flacone da 10 mL = 100.000 UI', 'Dibase, Xarenel, Lampard, Tredimin, Annister, Medivid, DivoD, Ibitred, Colecalciferolo DOC / EG / Pensa'],
+    ['Capsule 2.000 — 4.000 — 6.000 UI', 'dose pronta giornaliera o settimanale', 'Dibase'],
+    ['Capsule 50.000 UI', 'equivalgono a un flaconcino da 50.000 UI', 'Dibase'],
+    ['Flaconcino orale 25.000 UI / 2,5 mL', 'schema settimanale o mensile', 'Dibase, Xarenel, Lampard, Tredimin, Annister e generici'],
+    ['Flaconcino orale 50.000 UI / 2,5 mL', 'schema settimanale', 'Dibase, Xarenel, Lampard, Colecalciferolo DOC e generici'],
+    ['Flaconcino orale 100.000 UI', 'bolo massimo ammesso dalla Nota 96', 'Dibase'],
+    ['Fiale i.m. 100.000 UI / 1 mL', 'solo se la via orale non è praticabile', 'Dibase, Xarenel'],
+    ['Fiale i.m. 300.000 UI / 1 mL', '<strong>supera il limite di 100.000 UI per singola somministrazione indicato dalla Nota 96</strong>', 'Dibase, Xarenel']
+  ],
+  calcif: [
+    ['Capsule molli 0,266 mg', 'pari a 15.960 UI · blister da 5 o 10', 'Neodidro'],
+    ['Gocce orali 0,15 mg/mL', '1 goccia = 5 mcg · 30 gocce = 1 mL = 0,15 mg', 'Didrogyl, Videnka']
+  ],
+  ca: [
+    ['Granulato effervescente', 'calcio 1.000 mg + colecalciferolo 880 UI per bustina', 'Calcio carbonato/Vit. D3 EG, ABC, Sofar, Tec ed equivalenti'],
+    ['Compresse orodispersibili o masticabili', 'calcio 600 mg + colecalciferolo 400 UI per compressa', 'Natecal D3, Tonacal D3 ed equivalenti']
+  ]
+};
+
+function tabForm(righe) {
+  var h = '<table class="ftab"><tr><th>Formulazione</th><th>Contenuto</th><th>Nomi commerciali</th></tr>';
+  for (var i = 0; i < righe.length; i++) {
+    h += '<tr><td>' + righe[i][0] + '</td><td>' + righe[i][1] + '</td><td class="ftab-com">' + righe[i][2] + '</td></tr>';
+  }
+  return h + '</table>';
+}
+
+function prontuario() {
+  return '<details class="pront"><summary>Prontuario &#8212; formulazioni in commercio in Italia (fascia A, Nota 96)</summary>' +
+    '<div class="pront-sez">Colecalciferolo (vitamina D3)</div>' + tabForm(FORM.d3) +
+    '<div class="pront-sez">Calcifediolo &#8212; 25-OH vitamina D</div>' + tabForm(FORM.calcif) +
+    '<div class="pront-sez">Colecalciferolo + sali di calcio</div>' + tabForm(FORM.ca) +
+    '<div class="pront-note">I nomi commerciali sono quelli dei medicinali con AIC italiana: l\'elenco comprende i prodotti più diffusi ma non tutte le confezioni autorizzate, e non comprende gli integratori, che restano fuori dalla Nota 96. Verificare sempre disponibilità e dosaggio in commercio al momento della prescrizione.</div>' +
+    '</details>';
+}
+
+/* Schemi pratici: traduce una dose in prescrizioni concrete per formulazione */
+function schemi(titolo, voci) {
+  var h = '<div class="rx-sched"><b>' + titolo + '</b>';
+  for (var i = 0; i < voci.length; i++) {
+    h += '<div class="rx-opt">' + voci[i] + '</div>';
+  }
+  return h + '</div>';
+}
+
+/* Librerie di schemi riutilizzabili */
+var SCH = {
+  mant800: [
+    'Gocce 10.000 UI/mL &#8212; <strong>3–4 gocce al giorno</strong> (750–1.000 UI)',
+    'Capsule 2.000 UI &#8212; <strong>1 capsula a giorni alterni</strong> (1.000 UI/die in media)',
+    'Equivalente settimanale: <strong>22–28 gocce in unica somministrazione</strong> (5.500–7.000 UI/settimana)',
+    'Flaconcino 25.000 UI &#8212; <strong>1 al mese</strong> (circa 830 UI/die)'
+  ],
+  mant1000: [
+    'Gocce 10.000 UI/mL &#8212; <strong>4–6 gocce al giorno</strong> (1.000–1.500 UI)',
+    'Capsule 2.000 UI &#8212; <strong>1 capsula al giorno</strong> oppure 1 ogni 2 giorni secondo il valore raggiunto',
+    'Flaconcino 25.000 UI &#8212; <strong>1 ogni 2–3 settimane</strong>',
+    'Flaconcino 50.000 UI &#8212; <strong>1 al mese</strong> (circa 1.650 UI/die)'
+  ],
+  att50k: [
+    'Flaconcino 50.000 UI &#8212; <strong>1 a settimana per 8 settimane</strong>',
+    'oppure flaconcino 25.000 UI &#8212; <strong>2 insieme, una volta a settimana</strong>',
+    'oppure capsule 50.000 UI &#8212; <strong>1 a settimana</strong>',
+    'In alternativa, schema giornaliero: gocce 10.000 UI/mL &#8212; <strong>4–8 gocce al giorno</strong> (1.000–2.000 UI) in modo continuativo'
+  ],
+  att1_2k: [
+    'Gocce 10.000 UI/mL &#8212; <strong>4–8 gocce al giorno</strong> (1.000–2.000 UI)',
+    'Capsule 2.000 UI &#8212; <strong>1 al giorno</strong>',
+    'Equivalente settimanale: <strong>1 flaconcino da 25.000 UI ogni 10–14 giorni</strong>'
+  ],
+  attObeso: [
+    'Gocce 10.000 UI/mL &#8212; <strong>8–12 gocce al giorno</strong> (2.000–3.000 UI)',
+    'Capsule 4.000 UI &#8212; <strong>1 al giorno</strong> nelle prime settimane, poi secondo il controllo',
+    'Flaconcino 50.000 UI &#8212; <strong>1 ogni 2 settimane</strong>',
+    'Ricontrollare la 25(OH)D a 3 mesi: nell\'obesità il raggiungimento del target è più lento'
+  ],
+  attMalass: [
+    'Flaconcino 50.000 UI &#8212; <strong>1 a settimana</strong>, proseguendo oltre le 8 settimane se il target non è raggiunto',
+    'oppure flaconcino 25.000 UI &#8212; <strong>1–2 a settimana</strong>',
+    'Se la risposta resta inadeguata passare al <strong>calcifediolo</strong> (scheda qui sotto), che non richiede l\'idrossilazione epatica',
+    'Via intramuscolare solo se quella orale non è praticabile: <strong>fiala da 100.000 UI</strong>, non oltre una al mese'
+  ],
+  calcif: [
+    'Capsule 0,266 mg (15.960 UI) &#8212; <strong>1 capsula al mese per 4 mesi</strong>',
+    'Nei casi a rischio o con malassorbimento: <strong>ripetere la capsula una settimana dopo la prima</strong>, poi 1 al mese per 4 mesi',
+    'Gocce 0,15 mg/mL (1 goccia = 5 mcg) &#8212; posologia da definire sul singolo caso, <strong>con controllo di calcemia e calciuria</strong>',
+    'Ricontrollare la 25(OH)D ogni 2–3 mesi e adeguare la dose'
+  ],
+  ca: [
+    'Granulato effervescente calcio 1.000 mg + D3 880 UI &#8212; <strong>1 bustina al giorno</strong>, sciolta in un bicchiere d\'acqua dopo il pasto',
+    'Compresse orodispersibili calcio 600 mg + D3 400 UI &#8212; <strong>1 compressa due volte al giorno</strong> (mattino e sera)',
+    'La quota di vitamina D di queste associazioni è bassa: se serve una dose maggiore, <strong>associare il colecalciferolo da solo</strong> invece di moltiplicare le dosi di calcio'
+  ]
+};
+
+function buildRxGruppoA(ga) {
+  var h = '<div class="rx-card"><div class="rx-title">&#9998; Prescrizione — Gruppo A (senza dosaggio 25(OH)D)</div>';
+
+  if (ga === 'gravid') {
+    h += rxBlock({
+      nome: 'Colecalciferolo — vitamina D3',
+      com: 'Dibase, Xarenel, Lampard, Tredimin, Annister, Medivid, DivoD, Colecalciferolo DOC / EG / Pensa',
+      dose: '600–1.000 UI/die', via: 'per os', freq: 'giornaliero',
+      detail: 'In gravidanza e allattamento la somministrazione giornaliera è quella con le migliori evidenze. Evitare i boli elevati. Monitorare la calcemia se è in corso anche una supplementazione di calcio.',
+      sched: ['Gocce 10.000 UI/mL &#8212; <strong>2–4 gocce al giorno</strong> (500–1.000 UI)',
+              'Capsule 2.000 UI &#8212; <strong>1 ogni 2–3 giorni</strong>',
+              'Non ricorrere ai flaconcini da 25.000–50.000 UI né alle fiale i.m.'],
+      schedTitle: 'Come prescriverla',
+      target: 'Target 25(OH)D: ≥30 ng/mL (target più elevato in gravidanza)',
+      warn: ''
+    });
+  } else if (ga === 'osteo_nonrem') {
+    h += rxBlock({
+      nome: 'Colecalciferolo — vitamina D3',
+      com: 'Dibase, Xarenel, Lampard, Tredimin, Annister, Medivid, DivoD, Colecalciferolo DOC / EG / Pensa',
+      dose: '800–1.000 UI/die', via: 'per os', freq: 'giornaliero o equivalente',
+      detail: 'La somministrazione giornaliera ha le evidenze migliori; gli schemi settimanali e mensili servono all\'aderenza. Pausa estiva possibile nei soggetti con buona esposizione solare.',
+      sched: SCH.mant800, schedTitle: 'Come prescriverla',
+      target: 'Target 25(OH)D: ≥20 ng/mL',
+      warn: 'Non superare 100.000 UI per singola somministrazione'
+    });
+    h += rxBlock({
+      nome: 'Colecalciferolo + sali di calcio',
+      com: 'Calcio carbonato/Vit. D3 EG, ABC, Sofar, Tec · Natecal D3, Tonacal D3 ed equivalenti',
+      dose: 'calcio 600–1.000 mg + D3 400–880 UI', via: 'per os', freq: '1–2 volte al giorno',
+      detail: 'Da aggiungere solo se l\'apporto dietetico di calcio è insufficiente (sotto 800 mg/die). Attenzione all\'ipercalciuria con apporti elevati.',
+      sched: SCH.ca, schedTitle: 'Formulazioni e posologia',
+      target: '', warn: ''
+    });
+  } else {
+    h += rxBlock({
+      nome: 'Colecalciferolo — vitamina D3',
+      com: 'Dibase, Xarenel, Lampard, Tredimin, Annister, Medivid, DivoD, Colecalciferolo DOC / EG / Pensa',
+      dose: '800–1.000 UI/die', via: 'per os', freq: 'giornaliero (preferito)',
+      detail: 'Nelle strutture protette la somministrazione giornaliera ha le maggiori evidenze di efficacia antifratturativa (meta-analisi Bischoff-Ferrari). Gli schemi settimanali o mensili restano un\'opzione per l\'aderenza.',
+      sched: SCH.mant800, schedTitle: 'Come prescriverla',
+      target: 'Target 25(OH)D: ≥20 ng/mL',
+      warn: 'Non superare 100.000 UI per singola somministrazione: i boli elevati aumentano paradossalmente cadute e fratture (Sanders 2010, Smith 2007). La fiala i.m. da 300.000 UI supera questo limite'
+    });
+    h += rxBlock({
+      nome: 'Colecalciferolo + sali di calcio',
+      com: 'Calcio carbonato/Vit. D3 EG, ABC, Sofar, Tec · Natecal D3, Tonacal D3 ed equivalenti',
+      dose: 'calcio 600–1.000 mg + D3 400–880 UI', via: 'per os', freq: '1–2 volte al giorno',
+      detail: 'Se l\'apporto dietetico di calcio è sotto 800 mg/die. Utile nell\'anziano istituzionalizzato con dieta povera di latticini.',
+      sched: SCH.ca, schedTitle: 'Formulazioni e posologia',
+      target: '', warn: ''
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+function buildRxGruppoB(val, cond, dm) {
+  var h = '<div class="rx-card"><div class="rx-title">&#9998; Prescrizione — Gruppo B (con dosaggio 25(OH)D)</div>';
+  var malass = (cond === 'malassorbimento' || dm === 'malass');
+  var farmaci_int = (cond === 'farmaci' || dm === 'farmaci_int');
+  var obeso = (dm === 'obeso');
+
+  var doseAttacco = '', schemaAttacco = '', schedAtt = SCH.att50k;
+  var doseMan = '800–1.000 UI/die', schedMan = SCH.mant800, target = '≥20 ng/mL';
+
+  if (val === 'lt12' || cond === 'sintomi') {
+    if (malass) {
+      doseAttacco = '25.000–50.000 UI a settimana';
+      schemaAttacco = 'Dosi elevate per compensare il ridotto assorbimento intestinale.';
+      schedAtt = SCH.attMalass;
+      doseMan = '1.000–2.000 UI/die'; schedMan = SCH.mant1000;
+    } else if (obeso) {
+      doseAttacco = '2.000–3.000 UI/die';
+      schemaAttacco = 'Dosi aumentate per il sequestro nel tessuto adiposo.';
+      schedAtt = SCH.attObeso;
+      doseMan = '1.000–2.000 UI/die'; schedMan = SCH.mant1000;
+    } else if (farmaci_int) {
+      doseAttacco = '1.000–2.000 UI/die';
+      schemaAttacco = 'Dosi maggiori dello standard per compensare l\'induzione enzimatica; in alternativa 50.000 UI a settimana per 8 settimane.';
+      schedAtt = SCH.att1_2k;
+      doseMan = '1.000–2.000 UI/die'; schedMan = SCH.mant1000;
+    } else {
+      doseAttacco = '50.000 UI a settimana per 8 settimane';
+      schemaAttacco = 'In alternativa 1.000–2.000 UI al giorno in modo continuativo.';
+      schedAtt = SCH.att50k;
+    }
+  } else if (val === '12_20') {
+    if (malass) {
+      doseAttacco = '25.000–50.000 UI a settimana';
+      schemaAttacco = 'Preferire il calcifediolo se il malassorbimento è grave.';
+      schedAtt = SCH.attMalass;
+      doseMan = '1.000–2.000 UI/die'; schedMan = SCH.mant1000;
+    } else if (farmaci_int) {
+      doseAttacco = '1.000–2.000 UI/die';
+      schemaAttacco = 'Dosi maggiori dello standard per compensare l\'interferenza enzimatica.';
+      schedAtt = SCH.att1_2k;
+      doseMan = '1.000–2.000 UI/die'; schedMan = SCH.mant1000;
+    } else {
+      doseAttacco = '50.000 UI a settimana per 6–8 settimane';
+      schemaAttacco = 'In alternativa 1.000–2.000 UI al giorno in modo continuativo.';
+      schedAtt = SCH.att50k;
+    }
+  } else if (val === '20_30') {
+    doseAttacco = '1.000–2.000 UI/die';
+    schemaAttacco = 'Non serve una vera fase di attacco: si punta al target con la dose piena fin dall\'inizio.';
+    schedAtt = SCH.att1_2k;
+    target = '≥30 ng/mL';
+    doseMan = '1.000–1.500 UI/die'; schedMan = SCH.mant1000;
+  }
+
+  if (cond === 'osteo_rem') target = '≥30 ng/mL (obbligatorio prima di avviare la terapia remineralizzante)';
+  if (cond === 'iperPTH') target = '≥30 ng/mL (necessario per un adeguato controllo del PTH)';
+
+  h += rxBlock({
+    nome: 'Colecalciferolo — vitamina D3 (molecola di riferimento)',
+    com: 'Dibase, Xarenel, Lampard, Tredimin, Annister, Medivid, DivoD, Ibitred, Colecalciferolo DOC / EG / Pensa',
+    dose: doseAttacco, via: 'per os', freq: 'fase di attacco',
+    detail: schemaAttacco,
+    sched: schedAtt, schedTitle: 'Attacco — come prescriverlo',
+    sched2: schedMan, sched2Title: 'Mantenimento (dopo il target) — ' + doseMan,
+    target: 'Target 25(OH)D: ' + target,
+    warn: 'Non superare 100.000 UI per singola somministrazione. La fiala i.m. da 300.000 UI supera questo limite'
+  });
+
+  if (malass) {
+    h += rxBlock({
+      nome: 'Calcifediolo — 25-OH vitamina D (alternativa nel malassorbimento)',
+      com: 'Neodidro capsule 0,266 mg · Didrogyl, Videnka gocce 0,15 mg/mL',
+      dose: '0,266 mg al mese', via: 'per os', freq: 'mensile',
+      detail: 'Il calcifediolo non richiede la prima idrossilazione epatica e ha una biodisponibilità superiore nel malassorbimento intestinale e nell\'epatopatia grave. Una capsula da 0,266 mg corrisponde a 15.960 UI.',
+      sched: SCH.calcif, schedTitle: 'Come prescriverlo',
+      target: 'Target 25(OH)D: ' + target,
+      warn: ''
+    });
+  }
+
+  if (cond === 'iperPTH') {
+    h += '<div class="note" style="margin-top:8px">Nell\'iperparatiroidismo secondario a insufficienza renale cronica valutare i metaboliti idrossilati (calcifediolo o calcitriolo) su indicazione nefrologica: il calcitriolo non rientra nella Nota 96 per questa indicazione e comporta un rischio non trascurabile di ipercalcemia. Monitorare PTH e calcemia ogni 3–6 mesi.</div>';
+  }
+  if (cond === 'osteo_rem') {
+    h += '<div class="warn" style="margin-top:8px"><strong>Sequenza obbligatoria (Nota 96 + Nota 79):</strong> raggiungere 25(OH)D ≥30 ng/mL <em>prima</em> di avviare bifosfonati, denosumab, teriparatide, abaloparatide o romosozumab. La carenza di vitamina D può vanificare in gran parte l\'effetto dei farmaci antiosteoporotici.</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function buildRxFuoriNota(val, cond, dm) {
+  var h = '<div class="rx-card"><div class="rx-title" style="color:#7B4F00;border-color:#FFD54F">&#9998; Opzione terapeutica — <span style="font-weight:400">farmaco a carico del paziente (classe C)</span></div>';
+  h += '<span class="rx-fuori-nota">&#9888; Questa prescrizione NON è rimborsata SSN. Può essere prescritta a carico del paziente (ricetta bianca). Spiegare al paziente la motivazione.</span>';
+
+  var detail = '';
+  if (val === '12_20' && cond === 'nessuna') {
+    detail = 'Carenza moderata senza sintomi né condizioni specifiche: la Nota 96 (agg. 2023) ha portato a &lt;12 ng/mL la soglia di rimborsabilità per il riscontro occasionale asintomatico. Sul piano clinico valori fra 12 e 20 ng/mL possono giustificare un trattamento, a carico del paziente.';
+  } else if (val === '20_30' && cond === 'nessuna') {
+    detail = 'I valori fra 20 e 30 ng/mL non costituiscono una vera "insufficienza" secondo la Nota 96. Se si decide comunque di trattare, usare la dose minima.';
+  }
+
+  h += rxBlock({
+    nome: 'Colecalciferolo — vitamina D3',
+    com: 'Stessi medicinali della fascia A, prescritti su ricetta bianca; in commercio anche confezioni senza obbligo di ricetta',
+    dose: '800–1.000 UI/die', via: 'per os', freq: 'giornaliero',
+    detail: detail || 'Dose minima raccomandata dalla letteratura. Non serve una fase di attacco in assenza di carenza grave.',
+    sched: SCH.mant800, schedTitle: 'Come prescriverla',
+    target: 'Target 25(OH)D: 20–30 ng/mL (non perseguire valori più elevati)',
+    warn: 'Evitare gli integratori ad alte dosi senza controllo medico: rischio di ipercalcemia e ipercalciuria'
+  }, true);
+  h += '</div>';
+  return h;
+}
+
+function buildRxNoDosagg(cond) {
+  var h = '<div class="rx-card"><div class="rx-title">&#9998; Indicazione: eseguire il dosaggio prima di prescrivere</div>';
+  h += '<div class="rx-block">';
+  h += '<div class="rx-nome">25-OH vitamina D sierica (calcidiolo)</div>';
+  h += '<div class="rx-detail">Prescrivere il dosaggio di 25(OH)D. Ottenuto il valore, ripetere la valutazione inserendo il risultato.<br><br>';
+  var condmap = {
+    sintomi_nd: 'Con <strong>sintomi</strong>: il valore orienterà la dose — sotto 12 ng/mL attacco con 50.000 UI a settimana, fra 12 e 20 ng/mL 1.000–2.000 UI al giorno.',
+    farmaci_nd: 'Con <strong>farmaci interferenti</strong>: valori attesi spesso sotto 20 ng/mL. Se confermato, indicazione rimborsata SSN con dosi maggiorate (1.000–2.000 UI/die).',
+    malassorbimento_nd: 'Con <strong>malassorbimento</strong>: valori spesso sotto 12 ng/mL. Se confermato, indicazione rimborsata; calcifediolo in prima scelta se la risposta al colecalciferolo è inadeguata.',
+    iperPTH_nd: 'Con <strong>iperparatiroidismo</strong>: se il valore è sotto 30 ng/mL indicazione rimborsata (1.000–2.000 UI/die, target ≥30 ng/mL).',
+    osteo_rem_nd: 'Con <strong>osteoporosi candidata a terapia remineralizzante</strong>: se il valore è sotto 30 ng/mL indicazione rimborsata. Non avviare la terapia della Nota 79 prima di aver normalizzato la vitamina D.'
+  };
+  h += (condmap[cond] || 'Atteso un probabile deficit: se confermato dal dosaggio, l\'indicazione alla prescrizione SSN dipenderà dal valore e dalla condizione clinica.') + '</div></div>';
+  h += '</div>';
+  return h;
+}
+
+function rxBlock(f, fuori) {
+  var cls = fuori ? 'rx-block fuori' : 'rx-block';
+  var nomeCls = fuori ? 'rx-com fuori' : 'rx-com';
+  var h = '<div class="' + cls + '">';
+  h += '<div class="rx-nome">' + f.nome + '</div>';
+  if (f.com) h += '<div class="' + nomeCls + '">' + f.com + '</div>';
+  h += '<div class="rx-row">';
+  h += '<span class="pill-g">' + f.dose + '</span>';
+  h += '<span class="pill-a">' + f.via + '</span>';
+  h += '<span class="pill-a">' + f.freq + '</span>';
+  h += '</div>';
+  if (f.detail) h += '<div class="rx-detail">' + f.detail + '</div>';
+  if (f.sched) h += schemi(f.schedTitle || 'Come prescriverla', f.sched);
+  if (f.sched2) h += schemi(f.sched2Title || 'Mantenimento', f.sched2);
+  if (f.target) h += '<div class="rx-target' + (fuori ? ' amber' : '') + '">' + f.target + '</div>';
+  if (f.warn) h += '<div class="rx-warn">&#9888; ' + f.warn + '</div>';
+  h += '</div>';
+  return h;
+}
+
+function avvertenze_generali(senzaProntuario){
+  return (senzaProntuario?'':prontuario())+
+    '<div class="card"><div class="stitle">Avvertenze generali (Nota 96)</div>'+
+    '<div style="font-size:12px;color:#333;line-height:1.7">'+
+    '&#8226; <strong>Dose massima per bolo:</strong> non superare 100.000 UI per singola somministrazione<br>'+
+    '&#8226; <strong>Schema preferenziale:</strong> somministrazione giornaliera (migliori evidenze); settimanale o mensile per l\'aderenza<br>'+
+    '&#8226; <strong>Curva a V:</strong> sia carenza che eccesso di 25(OH)D aumentano mortalit\u00e0 ed eventi. Range ottimale: 20–45 ng/mL<br>'+
+    '&#8226; <strong>Molecola di riferimento:</strong> colecalciferolo. Calcifediolo preferibile in malassorbimento/epatopatia grave. Calcitriolo: rischio ipercalcemia<br>'+
+    '&#8226; <strong>Controllo dopo attacco:</strong> dosare 25(OH)D a 3 mesi per verificare il raggiungimento del target<br>'+
+    '&#8226; <strong>Pausa estiva:</strong> considerabile in soggetti con buona esposizione solare (giugno–settembre)'+
+    '</div></div>'+
+    '<div style="font-size:10px;color:#aaa;text-align:center;margin:10px 0 4px;padding-top:8px;border-top:1px solid #eee">'+
+    'Nota AIFA 96 &#8212; Determina AIFA n.48/2023 (GU n.43 del 20/02/2023) &#8212; Strumento di supporto clinico: non sostituisce il giudizio medico individuale</div>';
+}
+
+function chip(label,val){return '<div class="chip">'+label+': <span>'+val+'</span></div>';}
+
+function resetAll(){
+  P={};
+  document.getElementById('result-content').innerHTML='';
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('step1').classList.add('active');
+  document.getElementById('prog-fill').style.width='20%';
+  document.getElementById('prog-label').textContent='Passo 1 di 5';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
