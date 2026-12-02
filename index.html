@@ -75,10 +75,10 @@ h3{margin:30px 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.
 .card p{margin:0 0 14px;color:var(--testo-3);font-size:.92rem;flex:1}
 .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--verde-t);background:var(--verde-sf-1);padding:3px 8px;border-radius:10px}
 .btn{display:inline-block;align-self:flex-start;padding:9px 14px;border-radius:9px;background:var(--blu-sf);color:var(--bianco-t);text-decoration:none;font-weight:600;font-size:.9rem}
-.oper{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
- background:var(--tenue-5);border:1px solid var(--bordo);border-radius:12px;padding:15px 18px;margin-top:30px}
-.oper p{margin:0;font-size:.9rem;color:var(--blu-t2)}
-.oper a{white-space:nowrap;font-weight:600;color:var(--blu-t);text-decoration:none;border-bottom:1px solid var(--bordo-7)}
+header .oper{display:flex;align-items:baseline;gap:7px;width:fit-content;margin:0 0 18px auto;
+ padding:6px 13px;border-radius:999px;background:var(--blu-sf2);border:1px solid var(--bordo-7);
+ color:var(--bianco-t);text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap}
+header .oper span{font-weight:400;opacity:.78}
 .disc{background:var(--giallo-sf);border:1px solid var(--giallo-bd);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--giallo-t);margin-top:22px}
 footer{text-align:center;color:var(--testo-3);font-size:.82rem;padding:0 16px 32px}
 :focus-visible{outline:3px solid var(--verde-t);outline-offset:2px}
@@ -97,6 +97,7 @@ footer{text-align:center;color:var(--testo-3);font-size:.82rem;padding:0 16px 32
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header>
+  <a class="oper" href="operatori.html"><span>Per i medici</span> Area operatori &rarr;</a>
   <h1>il<span>tuo</span>fisiatra.it</h1>
   <p>Che cosa hai, quanto dura e che cure funzionano davvero. Scritto da un medico fisiatra, con le fonti in fondo a ogni pagina.</p>
 </header>
@@ -144,11 +145,6 @@ footer{text-align:center;color:var(--testo-3);font-size:.82rem;padding:0 16px 32
       <p>Ventitré programmi di esercizio con serie, ripetizioni e progressione presi dallo studio da cui vengono: tendini, artrosi, schiena e collo, e la parte neurologica.</p>
       <a class="btn" href="esercizi.html">Vedi gli esercizi</a>
     </article>
-  </div>
-
-  <div class="oper">
-    <p><strong>Sei un medico o un operatore sanitario?</strong> Nell'area riservata ci sono gli strumenti per l'ambulatorio: percorsi guidati sulle Note AIFA e convertitore di oppioidi.</p>
-    <a href="operatori.html">Area operatori &rarr;</a>
   </div>
 
   <div class="disc"><strong>Avvertenza.</strong> I contenuti hanno scopo informativo e non sostituiscono la visita medica né il giudizio clinico. In caso di emergenza chiama il 112. Nessun dato del paziente viene inviato o salvato dal sito.</div>
